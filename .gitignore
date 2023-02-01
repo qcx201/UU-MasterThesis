@@ -1,0 +1,7 @@
+ 
+# files
+*.zip
+temp*
+
+# folders to ignore
+wid_all_data/
