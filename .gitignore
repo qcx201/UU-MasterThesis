@@ -1,5 +1,6 @@
-wid_all_data/
-
-.ipynb_checkpoints/
-
 *.zip
+
+temp*
+
+wid_all_data/
+.ipynb_checkpoints/
