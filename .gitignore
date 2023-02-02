@@ -1,6 +1,7 @@
+# files
 *.zip
-
 temp*
 
+# folders
 wid_all_data/
 .ipynb_checkpoints/
