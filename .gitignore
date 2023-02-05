@@ -1,7 +1,7 @@
- 
 # files
 *.zip
 temp*
 
-# folders to ignore
+# folders
 wid_all_data/
+.ipynb_checkpoints/
