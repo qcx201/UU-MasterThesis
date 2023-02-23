@@ -1,0 +1,197 @@
+YEAR 0001-0004 Reference year . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+PUMFID 0005-0009 Household identifier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+PERSONID 0010-0029 Person identifier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+FWEIGHT 0030-0039 Final weight . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+PROV 0040-0041 Province . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+USZGAP 0042-0043 Adjusted size of area of residence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+MBMREGP 0044-0045 Market Basket Measure (MBM) Region . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+AGEGP 0046-0047 Person’s age group as of December 31 of refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+SEX 0048-0048 Sex . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+MARSTP 0049-0050 Marital status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+CMPHI 0051-0051 Flag - Person completed high school . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+HLEV2G 0052-0052 Highest level of education of person, 2nd grouping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+STUDTFP 0053-0053 Flag - Attended school, college, CEGEP or university during refyear . . . . . . . . . . . . . . . . . . . . . . . 12
+FLLPRTP 0054-0054 Full-time or part-time student during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+FWORKED 0055-0055 Flag - Person was employed during the reference year . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+SCSUM 0056-0057 Yearly summary of time worked during the refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+ALFST 0058-0059 Annual labour force status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+WKSEM 0060-0061 Number of weeks employed during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+WKSUEM 0062-0063 Number of weeks unemployed during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+WKSNLF 0064-0065 Number of weeks not in the labour force during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+USHRWK 0066-0070 Average usual hours worked per week at all jobs during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+ALHRWK 0071-0074 Total usual hours worked at all jobs during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+FPDWK 0075-0075 Flag - Person was a paid employee during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+FSEMP 0076-0076 Flag - Person was self-employed during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+FUNFW 0077-0077 Flag - Person was an unpaid family worker during refyear . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+IMMST 0078-0078 Flag - Person is a landed immigrant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+YRIMMG 0079-0079 Number of years since person immigrated to Canada, grouping . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+ALIMO 0080-0087 Support payments received . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+ALIP 0088-0095 Support payments paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+ATINC 0096-0103 After-tax income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+CAPGN 0104-0111 Taxable capital gains . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+CCAR 0112-0119 Child care expenses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+CHFED 0120-0127 Total federal child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+CHPRV 0128-0135 Total provincial child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+CHTXB 0136-0143 Total federal and provincial child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+CPQPP 0144-0151 CPP and QPP benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+CQPC 0152-0159 Canada and Quebec Pension Plan contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+EARNG 0160-0167 Earnings (employment income) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+EIPR 0168-0175 Employment Insurance contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+FDITX 0176-0183 Federal income tax (for Quebec, federal tax minus Quebec abatement) . . . . . . . . . . . . . . . . . . . . 22
+GI 0184-0191 Guaranteed Income Supplement under federal OAS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+GSTXC 0192-0199 Federal GST/HST Credit (excludes provincial sales tax credit) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+GTR 0200-0207 Government transfers, federal and provincial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+INCTX 0208-0215 Income tax, federal plus provincial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+INVA 0216-0223 Investment income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+MAJRI 0224-0225 Major source of income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+MTINC 0226-0233 Market income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+OAS 0234-0241 Old Age Security pension . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+OASGI 0242-0249 Total of Old Age Security benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+OGOVTR 0250-0257 Other government transfers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+OTHINC 0258-0265 Other income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+OTTXM 0266-0273 Other taxable income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+PEN 0274-0281 Private retirement pensions (includes pension income splitting) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+PENGIV 0282-0289 Deduction for elected split-pension amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+PENREC 0290-0297 Elected split-pension amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+PHPR 0298-0305 Public health insurance premiums . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+PRPEN 0306-0313 Private retirement pensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+PVITX 0314-0321 Provincial income tax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+CIS 2018 PUMF - Data Dictionary
+PVTXC 0322-0329 Provincial tax credits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+RPPC 0330-0337 Registered pension plan contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+RSPWI 0338-0345 RRSP withdrawals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+SAPIS 0346-0353 Social assistance benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+SEMP 0354-0361 Self-employment net income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+TTINC 0362-0369 Total income before taxes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+UDPD 0370-0377 Union dues (and other professional premiums) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+UIBEN 0378-0385 Employment Insurance benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+WGSAL 0386-0393 Wages and salaries before deductions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+WKRCP 0394-0401 Workers’ compensation benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+EFID 0402-0421 Economic family identifier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+EFSIZE 0422-0423 Number of economic family members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+EFTYP 0424-0425 Economic family type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+EFMJIE 0426-0426 Flag - Major income earner in the economic family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+EFMJIEH 0427-0427 Flag - Economic family includes major income earner of household . . . . . . . . . . . . . . . . . . . . . . . . 35
+EFRMJIG 0428-0428 Relationship to major income earner in economic family, group . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+EFAGOFMP 0429-0430 Age group of oldest person in economic family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+EFAGYFMP 0431-0432 Age group of youngest person in economic family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+EFMJSI 0433-0434 Major source of income for the economic family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+EFALIMO 0435-0442 EF - Support payments received . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+EFALIP 0443-0450 EF - Support payments paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+EFATINC 0451-0458 EF - After-tax income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+EFCAPGN 0459-0466 EF - Taxable capital gains . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+EFCCAR 0467-0474 EF - Child care expenses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+EFCHFED 0475-0482 EF - Total federal child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+EFCHPRV 0483-0490 EF - Total provincial child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+EFCHTXB 0491-0498 EF - Total federal and provincial child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+EFCPQPP 0499-0506 EF - CPP and QPP benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+EFCQPC 0507-0514 EF - Canada and Quebec Pension Plan contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+EFEARNG 0515-0522 EF - Earnings (employment income) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+EFEIPR 0523-0530 EF - Employment Insurance contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+EFFDITX 0531-0538 EF - Federal income tax for Quebec residents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+EFGI 0539-0546 EF - Guaranteed Income Supplement under federal OAS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+EFGSTXC 0547-0554 EF - Federal GST/HST Credit (excludes provincial sales tax credit) . . . . . . . . . . . . . . . . . . . . . . . . 42
+EFGTR 0555-0562 EF - Government transfers, federal and provincial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+EFINCTX 0563-0570 EF - Income tax, federal plus provincial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+EFINVA 0571-0578 EF - Investment income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+EFMBIN18 0579-0586 EF - Disposable income for Market Basket Measure (2018 base) . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+EFMTINC 0587-0594 EF - Market income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+EFOAS 0595-0602 EF - Old Age Security pension . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+EFOASGI 0603-0610 EF - Total of Old Age Security benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+EFOGOVTR 0611-0618 EF - Other government transfers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+EFOTHINC 0619-0626 EF - Other income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+EFOTTXM 0627-0634 EF - Other taxable income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+EFPEN 0635-0642 EF - Private retirement pensions (includes pension income splitting) . . . . . . . . . . . . . . . . . . . . . . . 46
+EFPENGIV 0643-0650 EF - Deduction for elected split-pension amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+EFPENREC 0651-0658 EF - Elected split-pension amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+EFPHPR 0659-0666 EF - Public health insurance premiums . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+EFPRPEN 0667-0674 EF - Private retirement pensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+EFPVITX 0675-0682 EF - Provincial income tax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+EFPVTXC 0683-0690 EF - Provincial tax credits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+EFRPPC 0691-0698 EF - Registered pension plan contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+EFRSPWI 0699-0706 EF - RRSP withdrawals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+EFSAPIS 0707-0714 EF - Social assistance benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+EFSEMP 0715-0722 EF - Self-employment net income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+EFTTINC 0723-0730 EF - Total income before taxes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+EFUDPD 0731-0738 EF - Union dues (and other professional premiums) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+EFUIBEN 0739-0746 EF - Employment Insurance benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+EFWGSAL 0747-0754 EF - Wages and salaries before deductions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+EFWKRCP 0755-0762 EF - Workers’ compensation benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+CFID 0763-0783 Census family identifier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+CFSIZE 0784-0785 Number of census family members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+CFCOMP 0786-0787 Census family composition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+CIS 2018 PUMF - Data Dictionary
+CFMJIE 0788-0788 Flag - Major income earner in the census family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+CFMJIEH 0789-0789 Flag - Census family includes major income earner of household . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+CFRMJIG 0790-0790 Relationship to major income earner in census family, group . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+CFAGOFMP 0791-0792 Age group of oldest person in census family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+CFAGYFMP 0793-0794 Age group of youngest person in census family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+CFMJSI 0795-0796 Major source of income for the census family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+CFALIMO 0797-0804 CF - Support payments received . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+CFALIP 0805-0812 CF - Support payments paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+CFATINC 0813-0820 CF - After-tax income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+CFCAPGN 0821-0828 CF - Taxable capital gains . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+CFCCAR 0829-0836 CF - Child care expenses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+CFCHFED 0837-0844 CF - Total federal child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+CFCHPRV 0845-0852 CF - Total provincial child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+CFCHTXB 0853-0860 CF - Total federal and provincial child benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+CFCPQPP 0861-0868 CF - CPP and QPP benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+CFCQPC 0869-0876 CF - Canada and Quebec Pension Plan contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+CFEARNG 0877-0884 CF - Earnings (employment income) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+CFEIPR 0885-0892 CF - Employment Insurance contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+CFFDITX 0893-0900 CF - Federal income tax for Quebec residents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+CFGI 0901-0908 CF - Guaranteed Income Supplement under federal OAS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+CFGSTXC 0909-0916 CF - Federal GST/HST Credit (excludes provincial sales tax credit) . . . . . . . . . . . . . . . . . . . . . . . . 61
+CFGTR 0917-0924 CF - Government transfers, federal and provincial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+CFINCTX 0925-0932 CF - Income tax, federal plus provincial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+CFINVA 0933-0940 CF - Investment income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+CFMTINC 0941-0948 CF - Market income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+CFOAS 0949-0956 CF - Old Age Security pension . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+CFOASGI 0957-0964 CF - Total of Old Age Security benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+CFOGOVTR 0965-0972 CF - Other government transfers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+CFOTHINC 0973-0980 CF - Other income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+CFOTTXM 0981-0988 CF - Other taxable income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+CFPEN 0989-0996 CF - Private retirement pensions (includes pension income splitting) . . . . . . . . . . . . . . . . . . . . . . . 64
+CFPENGIV 0997-1004 CF - Deduction for elected split-pension amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+CFPENREC 1005-1012 CF - Elected split-pension amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+CFPHPR 1013-1020 CF - Public health insurance premiums . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+CFPRPEN 1021-1028 CF - Private retirement pensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+CFPVITX 1029-1036 CF - Provincial income tax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+CFPVTXC 1037-1044 CF - Provincial tax credits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+CFRPPC 1045-1052 CF - Registered pension plan contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+CFRSPWI 1053-1060 CF - RRSP withdrawals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+CFSAPIS 1061-1068 CF - Social assistance benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+CFSEMP 1069-1076 CF - Self-employment net income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+CFTTINC 1077-1084 CF - Total income before taxes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+CFUDPD 1085-1092 CF - Union dues (and other professional premiums) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+CFUIBEN 1093-1100 CF - Employment Insurance benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+CFWGSAL 1101-1108 CF - Wages and salaries before deductions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+CFWKRCP 1109-1116 CF - Workers’ compensation benefits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+HHSIZE 1117-1118 Number of household members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+HHCOMP 1119-1119 Household composition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+HHMJIE 1120-1120 Flag - Major income earner in the household . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+LICODA 1121-1125 Gap ratio - LICO-AT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+LICOFA 1126-1126 Flag - After-tax income below LICO-AT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+LICODB 1127-1131 Gap ratio - LICO-BT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+LICOFB 1132-1132 Flag - Before-tax income below LICO-BT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+LIMSDA 1133-1137 Gap ratio - LIM-AT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+LIMSFA 1138-1138 Flag - After-tax income below LIM-AT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+MBSCD18 1139-1143 Gap ratio - MBM (2018 base) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+MBSCF18 1144-1144 Flag - Disposable income below MBM (2018 base) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+DWLTYP 1145-1145 Type of dwelling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+DWTENR 1146-1146 Ownership of dwelling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+REPA 1147-1147 Condition of dwelling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+SUIT 1148-1148 Flag - Dwelling suitable, according to Nat. Occ. Standard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+MORTG 1149-1149 Flag - Mortgage on dwelling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+MORTGM 1150-1157 Monthly mortgage payment, excluding property taxes, for the household . . . . . . . . . . . . . . . . . . . 77
+CIS 2018 PUMF - Data Dictionary
+CONDMP 1158-1165 Monthly condominium fee . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+RENTM 1166-1173 Monthly rent paid for the household . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+RNSUB 1174-1174 Flag - Rent subsidized by government, employer or relative . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78
+CHNEED 1175-1175 Core housing need indicator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78
+FSCADLTM 1176-1176 Food security - adult status (including marginally) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+FSCCHLDM 1177-1177 Food security - child status (including marginally) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+FSCHHLDM 1178-1178 Food security - household status (including marginally) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+VERDATE 1179-1188 Date of file creation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+Topical Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+Variable Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
