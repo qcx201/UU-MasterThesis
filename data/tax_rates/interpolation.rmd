@@ -1,0 +1,26 @@
+```{r}
+install.packages("devtools", dependencies = TRUE)
+devtools::install_github("thomasblanchet/gpinter",
+    dependencies = c("Depends", "Imports", "LinkingTo", "Suggests"))
+```
+
+```{r}
+library(gpinter)
+
+p <- c(0.10, 0.50, 0.90, 0.99) # Fractiles between 0 an 1
+q <- c(4310, 23686, 76252, 211861) # Matching quantiles
+a <- c(12643, 43908, 108329, 471463) # Matching bracket averages
+average <- 37208 # Average income
+
+distribution <- tabulation_fit(p, q, bracketavg = a, average = average)
+
+top_share(distribution, c(0.95, 0.999))
+
+fitted_cdf(distribution, c(1e5, 1e6))
+
+gini(distribution)
+
+plot_lorenz(distribution, xlim = c(0, 1))
+plot_gpc(distribution, xlim = c(0.1, 1))
+
+```
