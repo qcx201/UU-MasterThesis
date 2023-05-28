@@ -1,0 +1,45 @@
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{amssymb, amsmath, amsthm} % math symbols
+\usepackage{xcolor}
+\usepackage{appendix}
+\usepackage{pdfpages}
+\usepackage{verbatim}
+\usepackage{caption, subcaption}
+%\usepackage{subfigure}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PS}{\mathcal{P}}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\?}{\textcolor{red}{(?)}}
+
+\newcommand{\oldepsilon}{\epsilon}
+\renewcommand{\epsilon}{\varepsilon}
+
+% paragraph /indent spacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% matrices
+\newcommand\pmx[1]{\begin{pmatrix}#1\end{pmatrix}} 
+\newcommand\bmx[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand\vmx[1]{\begin{vmatrix}#1\end{vmatrix}}
+\newcommand\mx[1]{\pmx{#1}} % default pmatrix
+
+\newcommand{\up}{\textcolor{blue}{\uparrow}}
+\newcommand{\down}{\textcolor{red}{\downarrow}}

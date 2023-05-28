@@ -1,0 +1,121 @@
+% TODO:
+% Summary tables for treatment groups
+% Joint distribution plot?
+% Staggered estimates plot
+% Add curly brace to tax rate plot for groups
+% https://stackoverflow.com/questions/48770052/draw-a-curly-bracket-over-two-lines-in-a-matplotlib-legend
+
+
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage{bbm} % bbm font
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=black,
+    citecolor=blue
+    ]{hyperref}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[style=authoryear]{biblatex}
+\usepackage{float}
+% \usepackage[longnamesfirst, authoryear]{natbib}
+% \bibliographystyle{plainnat}
+% \usepackage{floatrow}
+
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+
+% \usepackage{rotating}
+% \pagestyle{plain}
+
+% equation numbering
+% \numberwithin{equation}{section}
+
+\addbibresource{sources.bib}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\oldL}{\L}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\oldepsilon}{\epsilon}
+\renewcommand{\epsilon}{\varepsilon}
+
+\newcommand{\?}{{\color{red}(?)}}
+\newcommand{\red}[1]{{\color{red}#1}}
+
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\newcommand{\elas}[2]{\frac{\partial #1}{ \partial #2}\frac{#2}{#1}}
+  
+\title{
+    Implied Redistributive Preferences in Canada\footnote{I am grateful to my supervisor Spencer Bastani for his helpful comments and encouraging guidance. I also thank the PhD students, professors, and my fellow master's students for their insights and support during the seminars and thesis semester.}
+}
+\author{
+    Jack (Quan Cheng) Xie\footnote{Uppsala University, Master's Programme in Economics. Email: \href{mailto:quan-cheng.xie.1933@student.uu.se}{quan-cheng.xie.1933@student.uu.se.}}
+}
+\date{June 2023}
+
+\begin{document}
+
+    \maketitle
+
+    \begin{abstract}
+    
+        This thesis examines the redistributive preferences of Canadian federal tax policies from 2014 to 2019 using an inverse optimal tax approach incorporating capital gains and labour income taxation. I estimate elasticities of taxable income to calibrate the inverted optimum exercise, which are higher than previous estimates found for Canada. The resulting inverted welfare weights exhibit Utilitarian features across the middle of the income distribution, slight Rawlsian preferences at the bottom, and negative weights for top incomes that may violate Pareto efficiency. I also find distinctive qualitative differences between redistributive preferences for capital gains and labour income.
+        
+        \vspace{0.2cm}
+
+        \textit{Keywords:}
+         Inverse optimal taxation, Social welfare weights, Elasticity of taxable income.
+    \end{abstract}
+    
+    \input{sections/1-intro}
+
+    \input{sections/2-theory}
+
+    \input{sections/3-setting}
+
+    \input{sections/4-ETI}
+    
+    \input{sections/5-SWW}
+
+    \input{sections/6-discussion}
+
+    \input{sections/7-conclusion}
+
+    \clearpage
+    
+    \printbibliography
+
+
+    \bigskip
+    \appendix
+    \setcounter{figure}{0}    
+    \renewcommand\thefigure{\thesection\arabic{figure}}
+    \setcounter{table}{0}    
+    \renewcommand\thetable{\thesection\arabic{table}}
+    \section*{Appendix}
+    
+    \input{sections/A-appendix}
+
+    \input{sections/B-appendix}
+
+    \input{sections/C-appendix}
+
+    % \input{sections/C-appendix}
+    
+
+\end{document}

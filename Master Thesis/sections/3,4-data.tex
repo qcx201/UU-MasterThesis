@@ -1,0 +1,106 @@
+\section{Income distributions}
+
+    My main data set is the \citetitle{cis} (CIS) from 2012 to 2019 published by Statistics Canada. The CIS is an annual nationwide survey of income information and demographics of Canadian individuals. The target population of the survey is all Canadian residents except people living in Aboriginal reserves and settlements, the institutionalized population, and households in extremely remote or low population-density areas. The survey participants are randomly selected from the population using a probability sampling method to capture representative characteristics of the population. Although the response to the survey is voluntary, individuals are assigned sampling weights that adjust for non-responses and balance the composition of observed characteristics.
+
+    I compile all available survey data from 2012 to 2019 to create a repeated cross-sectional data set of individual incomes and demographics. Income information is collected from tax records for all participants aged 16 and above. I restrict the sample to individuals between ages 25 to 65 due to high density of zero incomes in the other age groups that skew the income distributions.
+
+\subsection{Comprehensive taxable income definition}
+
+    Recent literature estimating elasticities of taxable income in Canada such as \textcite{milligan2015taxation} and \textcite{smart2019estimating} use ``market income'' as the main income measure. But since market income excludes capital gains and includes non-taxable income components, I construct a comprehensive taxable income measure:
+    \begin{align}
+        X_{it}
+        &=
+        \gamma Y_{it}
+        + Z_{it}
+        + \text{Other taxable income}_{it},
+    \end{align}
+    where $\gamma Y_{it}$ is \textit{taxable} capital gains after the inclusion rate of $\gamma_{it} = 0.5$ is applied, and earnings $Z_{it}$ is defined as wages and salaries plus self-employment income. Other taxable income includes income from investments\footnote{Investment income includes interest, dividends, net rental income, and other taxable amounts. Most are taxed as ordinary income except eligble dividends.}, private pensions, and other taxable sources. This comprehensive income is equal to market income plus capital gains minus non-taxable portions of unspecified other income.
+    
+    % \begin{landscape}
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\linewidth]{attachments/figures/hist_kde-ctinc}
+        \caption{Comprehensive taxable income distributions for observed years. Income is in thousands of nominal Canadian dollars. Density distributions and summary statistics are sample-weighted.}
+        
+        \label{fig:hist_kde-ctinc}
+    \end{figure}
+    % \end{landscape}
+
+
+    Figure \ref{fig:hist_kde-ctinc} summarizes the weighted distribution of comprehensive taxable income across the survey years. The adaptive kernel density estimates are plotted with the density histogram for comparison. Sample-weighted summary statistics are also provided. The comprehensive income distributions are quite stable over the observed years and have no apparent outliers. As comprehensive income includes self-employment net income and investment income, there are some observations with negative values. About 90\% of observed comprehensive incomes are greater than zero in each year.
+
+    Figures \ref{fig:hist_kde-capgn} and \ref{fig:hist_kde-earng} present the weighted income distribution of capital gains and earnings across the survey years. Sample-weighted summary statistics are also provided for each year. The distributions also appear relatively stable over the years. One feature to note is the extremely skewed distributions of capital gains in the data set. Fewer than the 10\% of the observations report positive capital gains in each year. As I rely on log transformations in the estimation of the distribution parameters and elasticities, this unfortunately excludes most of the zero capital gains sample points. The earnings distributions are more similar to comprehensive income distributions, as earnings is the largest component of comprehensive tax.
+
+    % show cross distribution?
+
+\subsection{Elasticity of the local Pareto parameter}
+
+    To approximate the elasticity of the income distribution such as $\rho_X = -\left(1+\frac{xh_X'(x)}{h_X(x)}\right)$ requires an approximation of the derivative of the density function $h_X'(x)$. Following the method described in the appendix of \textcite{hendren2020measuring}, I use a fifth-degree polynomial regression to approximate the kernel density
+    \begin{align}
+        \log k_X(X_i)
+        = 
+        \theta_0
+        +
+        \sum_{n=1}^N \theta_n \log(X_i)^n
+        +
+        \zeta_{i}
+    \end{align}
+    where $N = 5$ and $k_X(x) \simeq h_X(x)$ is the kernel density estimator of the comprehensive income distribution $h_X(x)$. Then I approximate the kernel density and derivative with the functions
+    \begin{align}
+        \hat h_X(x)
+        &=
+        \exp
+        \left(
+        \theta_0
+        +
+        \sum_{n=1}^N 
+        \theta_n
+        \log(x)^n
+        \right),
+        \quad
+        \hat h_X'(x)
+        =
+        \left(
+        \sum_{n=1}^N
+        n \theta_n
+        \frac{\log(x)^{n-1}}{x}
+        \right)
+        \hat h_X(x).
+        \label{eqn:poly-approx}
+    \end{align}
+    % where the normalizing factor $M \simeq \int_{x^\text{min}}^{x^\text{max}} \exp\left(\theta_0 + \sum_{n+1}^N \theta_n \log(x)^n\right)$ is the approximated integral of the log polynomial estimated distribution over the income range.
+    I also normalize the estimated density function $\hat h_X(x)$ to integrate to 1 over the income range. Then the local elasticity of the distribution can be estimated with
+    \begin{align}
+        \rho_X(x)
+        =
+        - \left(
+        1 + \frac{x \hat h_X'(x)}{\hat h_X(x)}
+        \right).
+    \end{align}
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\textwidth]{attachments/figures/rho-order_5-ctinc}
+        \caption{Density estimates and local elasticities of comprehensive income distributions. The polynomial density is estimated by regressing the log kernel density estimates with a fifth degree polynomial of log income. The resulting distribution weights are normalized to integrate to one.}
+        \label{fig:rho-ctinc}
+    \end{figure}    
+    
+    Figure \ref{fig:rho-ctinc} compares the estimated polynomial density functions with the kernel density estimates fitted on the comprehensive income distribution in Figure \ref{fig:hist_kde-ctinc}. The figures also plots the local elasticity of the comprehensive income distribution $\rho_X(x)$ required for to calculate the inverted welfare weights. Figures \ref{fig:rho-capgn} and \ref{fig:rho-earng} in the appendix present the same results for the polynomial estimates and distribution elasticities for capital gains and earnings.
+
+    
+\section{Marginal tax rates}
+
+    Canada has a progressive federal income tax system. From 2001 to 2015, the Canadian tax schedule had four tax brackets with marginal rates of 15\%, 22\%, 26\%, and 29\%. The income thresholds for the tax brackets are adjusted every year.
+    
+    In 2016, the newly elected government implemented a tax reform that decreased the marginal tax rate for middle income earners in the second tax bracket from 22\% to 20.5\%, and added a fifth top tax bracket with 33\% marginal tax rate for individuals earning above \$200,000. The marginal rates of the tax schedule has remained unchanged until 2019, the most recent year in the the dataset. Figure \ref{fig:tax-rates} shows the federal tax schedule before and after the 2016 income tax reform.
+    
+    The income characteristics by year of individuals in the reformed tax brackets are presented in Table \ref{tab:taxgps} of the appendix. I use the 2016 tax reform to estimate the elasticity of taxable income using difference-in-differences methods, assigning treated and control groups based on income percentiles.
+    
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.75\textwidth]{attachments/figures/can_tax_rates}
+        \caption{Federal income tax schedule before and after reform. The horizontal axis is in 2016 nominal Canadian dollars. }
+        % \parbox{10cm}{In 2016, the tax marginal rate was lowered from 22\% to 20.5\% for the second tax bracket with income between \$45,292 to \$90,563. In the same year, a new top tax bracket with marginal rate of 33\% was introduced for individuals with income greater than \$200,000.}
+        
+        \label{fig:tax-rates}
+    \end{figure}

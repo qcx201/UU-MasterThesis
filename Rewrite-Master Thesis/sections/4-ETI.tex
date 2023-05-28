@@ -1,0 +1,209 @@
+\newcommand{\treati}[0]{p58-p86}
+\newcommand{\coni}[0]{p27-p55}
+\newcommand{\treatii}[0]{p99-p100}
+\newcommand{\conii}[0]{p95-p98}
+
+\section{Estimation of Elasticity of Taxable Income}
+
+    To complement the elasticity calibrations for the inverted welfare weights exercise, I estimate tax elasticities in my own dataset exploiting the 2016 federal tax reform using a repeated cross-sectional difference-in-differences (DiD) method surveyed by \textcite{saez2012elasticity}. As a robustness check, I also use a staggered DiD implementation similar to \textcite{miao2022earnings}. The staggered implementation also provides insights into the short-term and long-term elasticities.
+
+\subsection{Empirical strategy}
+
+    To illustrate the methodology, let $\tau_{it} = T_X'(x_{it})$ be the marginal tax rate faced by individual $i$ at time $t$ based on taxable income. Consider the simple regression equation
+    \begin{align}
+        \log x_{it} = e_X \log (1 - \tau_{it}) + \epsilon_{it}
+    \end{align}
+    where $e_X$ is an estimator for the elasticity of taxable income, which approximates the percentage change in income in response to a percentage change in the net-of-tax rate $1-\tau_{it}$:
+    \begin{align}
+        e_X
+        =
+        \frac{d \log x_{it}}{d \log (1 - \tau_{it})}
+        =
+        \frac{d x_{it}}{d (1-\tau_{it})} \frac{1-\tau_{it}}{x_{it}}
+        \simeq
+        \frac{\Delta x_{it}}{x_{it}} \bigg/ \frac{\Delta (1 - \tau_{it})}{1 - \tau_{it}}
+        .
+    \end{align}
+    For $e_X$ to be unbiased requires marginal tax rates to be uncorrelated with omitted variables in the error term. An endogeneity problem also arises as the marginal tax rate $\tau_{it} = T_X'(x_{it})$ is itself a function of income $x_{it}$. This endogeneity problem can be solved by using an exogenous policy change in tax rate structures to instrument the marginal tax rate $\log(1-\tau_{it})$. Then the tax response can be estimated by comparing the log incomes of groups affected by the policy change with control groups that are not affected.
+    
+    % From 2012 to 2019, incomes of individuals in the second tax bracket were in the \treati{} percentile range in all years. From 2016 to 2019, the years after the fifth tax bracket was introduced, individuals in the \treatii{} incomes percentile range were in the top tax bracket for all years.
+
+    I assign individuals with taxable incomes in the \treati{} percentile as the group treated by the second tax bracket reform. This cutoff ensures individuals in the treated group are in the second tax bracket in all years of observation. As the control group, I choose individuals in the \coni{} range, the next eight income percentiles below the second tax bracket group in all years. I will refer to individuals in these treated and control groups as Group 1. For the fifth tax bracket, I assign individuals with income above the 99th percentile as the treated group for the fifth tax bracket reform. I use the \conii{} income group as the control against the top percentile, to increase the sample size while attempting to retain a balanced comparison against the highest income earners. I refer to these top-income individuals as Group 2. Table \ref{tab:taxgps} shows income percentiles of the second and fifth tax brackets affected by the tax reform by year.
+    
+    % The treated and control groups are assigned statutory tax rates based on taxable income. Note that this is not necessarily the actual tax rate that individuals will receive.
+
+
+    I use a ``pooled'' difference-in-differences specification for all observed years $2012 \le t \le 2019$, with the first-stage equation
+    \begin{align}
+        \log(1-\tau_{it})
+        &=
+        \alpha D_i \times T_t
+        + \beta D_i
+        + \gamma T_t
+        + \eta_C \, t
+        + \eta_T \, t \times D_{i}
+        + \phi M_{it}
+        + u_{it},
+        \label{eqn:DiD-pooled-fs}
+    \end{align}
+    and structural equation
+    \begin{align}
+        \log x_{it}
+        &=
+        e_X \log(1-\hat\tau_{it})
+        + \mu D_i
+        + \delta T_t
+        + \lambda_C \, t
+        + \lambda_T \, t \times D_{i}
+        + \theta M_{it}
+        + \epsilon_{it},
+        \label{eqn:DiD-pooled}
+    \end{align}
+    where the $D_i$ is the treated group indicator, $T_t = \mathbf{1}(t > 2015)$ is the post-reform period indicator, $\lambda_c$ and $\lambda_T$ are time trends for control and treated groups, and $M_{it}$ is a vector of observable characteristics that includes indicators for province, age group, gender, education level, and immigrant status.
+    
+    I also use a ``staggered'' DiD specification similar to that used in \textcite{miao2022earnings} to check the parallel pre-trends identifying, with the reduced-form estimation equation
+    \begin{align}
+        \log x_{it}
+        =
+        \sum_{s=2012}^{2014}
+        \beta_s^\text{pre} D_{ist}
+        +
+        \sum_{s=2016}^{2019}
+        \beta_s^\text{post} D_{ist}
+        + \mu D_{i}
+        + \delta_t
+        + \theta M_{it}
+        + \epsilon_{it},
+        \label{eqn:DiD-stag}
+    \end{align}
+    where the indicator $D_{ist}=1$ if individual $i$ is in the treatment income percentile group and the period is $t=s$, and $D_{ist}=0$ otherwise, $\delta_t$ are time fixed effects, and the other variables are defined the same as in the pooled DiD equations \eqref{eqn:DiD-pooled-fs} and \eqref{eqn:DiD-pooled}.
+    
+    The elasticities in the post-reform years $t \ge 2016$ are derived with Wald estimators
+    \begin{align} 
+        e_{x_t}
+        =
+        \frac{
+            \Delta_t E\big[
+                \log x_{it} | M_{it}, D_i=1
+            \big]
+            -
+            \Delta_t E\big[
+                \log x_{it}
+                | M_{it}, D_i=0
+            \big]
+        }{
+            \Delta_t E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta_t E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=0
+            \big]
+        },
+        \label{eqn:stag-wald}
+    \end{align}
+    where $\Delta_t$ is the time difference operator between year $t$ and the base pre-reform year $2015$. This specification then allows us to compare short-term and long-term tax responses, where the 2015 Wald estimates represent the response immediately after the reform, and the 2019 Wald estimates represent the persistent income change three years after the reform.
+
+
+\subsection{Identifying assumptions}
+
+    Two identifying assumptions are required for an unbiased estimate of elasticity with \eqref{eqn:DiD}, the \textit{parallel trends assumption} and the \textit{constant group composition assumption}. The parallel trends assumption requires that the treatment and control groups would have the same trends in the outcome variables absent the 2016 reform. The constant group composition assumption requires that the reform does not cause non-random compositional changes in the treatment and control groups. 
+
+\subsubsection{Parallel trends}
+
+    The parallel trends assumption can be checked with a standard pre-trend analysis. Figure \ref{fig:trends-ctinc} plots the weighted average log income trends of the two tax bracket groups affected by the tax reform and their control groups.
+
+    For Group 1, the pre-trends appear roughly parallel for taxable income. The taxable income trends in the left plot of Figure \ref{fig:trends-ctinc} exhibit show parallel pre-trends, but also no apparent response in the treated group after the reform. For Group 2 in the right plot of Figure \ref{fig:trends-ctinc}, the taxable income pre-trends are parallel for the two pre-reform years in 2014 and 2015, but deviate in the two earlier years in 2012 and 2013.
+    
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\textwidth]{attachments/figures/trends-ctinc-norm_True}
+        \caption{Average log income trends in treated and control groups. Averages are sample weighted and normalized to be zero in 2015, the final year before the reform.}
+        \label{fig:trends-ctinc}
+    \end{figure}
+    
+
+     I also use a staggered DiD specification to empirically examine the pre-trends presented with the results in Figure \ref{fig:stag-plot-ctinc}, where the 95\% confidence interval is shown. The left figures show the estimates without controls and the right figures show estimates with controls. The estimates are also presented in table \ref{tab:stag-ctinc}. In the top row of Figure \ref{fig:stag-plot-ctinc}, the Group 1 pre-reform interaction estimates for taxable income are close to zero in 2013 and perhaps 2012, but are significantly different from zero in 2014. The second row of Figure \ref{fig:stag-plot-ctinc} shows the staggered DiD treatment-year estimates for Group 2. This shows that the pre-reform treatment estimates for taxable income are significantly different from zero, indicating that the parallel pre-trend assumption fails.
+
+      \begin{figure}[!h]
+        \centering
+        {
+        \includegraphics[width=\textwidth]{attachments/figures/stag-plot-gp1-taxable}
+        \includegraphics[width=\textwidth]{attachments/figures/stag-plot-gp2-taxable}
+        }
+    
+        \caption{Staggered DiD treatment-year interaction estimates from equation \eqref{eqn:DiD-stag}. Red error bars indicate the 95\% confidence interval ($\pm 1.96\times$standard error). The dotted vertical line indicates the reform threshold.}
+        \label{fig:stag-plot-ctinc}
+    \end{figure}
+
+\subsubsection{Constant group composition}
+    This can be tested by checking the composition of observable characteristics in the treated and control groups before and after the reform. Figure \ref{fig:gpcomp} shows the demographic compositions between the treated and control groups over time.
+    
+    For Group 1, the compositional shares are roughly parallel before and after the reform, indicating that the characteristics are roughly comparable. However, the trends for Group 2 are less parallel due to erratic trends for the \treatii{} treated group. The age composition is slightly unstable on the top right figure, ranging between 25\% to 35\% compositional share. On the right figure of the third row, the share of immigrants also rises from 10\% to 25\% between 2012 and 2019. The unstable compositional changes in the top income percentiles in Group 2 are likely attributable to sampling issues due to the small sample size of high-income earners.
+
+    
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\textwidth]{attachments/figures/group-composition}
+        
+        \caption{Demographics in treatment and control groups over time. The vertical axis is share of sample within the treated or control group.}
+        \label{fig:gpcomp}
+    \end{figure}
+
+\clearpage
+\subsection{ETI estimates}
+
+    The first row of Table \ref{tab:pooled-ctinc} presents the structural ETI estimates from equation \eqref{eqn:DiD-pooled}. The first stage and reduced form regression results are also available in Table \ref{tab:reg-pooled-reduced} of the appendix. From columns 1 and 2 of Table \ref{tab:pooled-ctinc} , Group 1 ETI are positive and significant. However, the elasticities of 1.46 without controls and 1.89 with controls are much higher than expected for middle income group earners. Group 2 estimates in columns 2 and 3 are at 1.03 without controls and 0.87 with controls. These estimates are at the higher end of estimates from previous Canadian literature discussed in the last section.
+
+
+    \begin{table}[h!]
+        \centering
+        \caption{Pooled DiD Structural Equation Estimates}
+        \resizebox{\textwidth}{!}{
+            \input{attachments/tables/pooled-ctinc}
+        }
+        
+        \vspace{0.2cm}
+        \parbox{15cm}{
+          \small
+          \textit{Notes:} This table presents the structural elasticity of taxable income estimates from the pooled 2SLS-DiD specification in \eqref{eqn:DiD-pooled} from 2012 to 2019. Regressions in columns 2 and 4 include controls for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+          % Standard errors are reported with parentheses. The observations and adjusted R squared are reported under the standard errors. 
+        }
+        \label{tab:pooled-ctinc}
+    \end{table}
+
+    Figure \ref{tab:stag-ctinc} presents the reduced form estimates of the staggered DiD specification from regression \eqref{eqn:DiD-stag}. As shown the Figure \ref{fig:stag-plot-ctinc}, the estimates on the pre-reform treatment-year interactions are significantly different from zero, indicating that the pre-trends are likely not parallel.
+
+    The staggered DiD estimates can also be used to derive year-specific elasticities with Wald estimator in equation \eqref{eqn:stag-wald}, which are presented in Table \ref{tab:stag-wald}. The 2016 short-term response and 2019 long-term response are quite high, with elasticity estimates between 1.5 and 1.75. In the medium-term, the 2017 elasticities responses are much lower at 0.37 without controls and 0.33 with controls, and the 2019 elasticities are moderately large at 0.92 without controls and 1.00 with controls.
+
+    \begin{table}[h!]
+        \centering
+        \caption{Staggered DiD Structural Equation Estimates}
+        
+        \input{attachments/tables/stag-ctinc}
+        
+        \vspace{0.2cm}
+        \parbox{15cm}{
+          \small
+          \textit{Notes:} This table presents the reduced form estimates according to equation \eqref{eqn:DiD-stag}. Regressions in the even columns include Controls for for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. All covariates are interacted with year indicators. Standard errors are reported with parentheses.
+            Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+          % Standard errors are reported with parentheses. The observations and adjusted R squared are reported under the standard errors. 
+        }
+        \label{tab:stag-ctinc}
+    \end{table}
+
+    \begin{table}[!h]
+        \centering
+        \caption{Staggered DiD Wald Estimator Elasticities}
+
+        \input{attachments/tables/wald-ctinc}
+        
+        \vspace{0.2cm}
+        \parbox{15cm}{\small
+        \textit{Notes:} This table presents the year-specific elasticity estimates calculated with the staggered DiD Wald estimator from equation \eqref{eqn:stag-wald}.}
+        \label{tab:stag-wald}
+    \end{table}
+
+\subsection{Modified ETI estimates for capital and labour incomes}

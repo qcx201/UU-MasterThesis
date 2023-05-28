@@ -1,0 +1,201 @@
+\documentclass{beamer}[12pt]
+
+\usepackage{amssymb, amsmath, mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{accents}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=blue,      
+    urlcolor=blue,
+    citecolor=blue
+    }
+\usepackage{booktabs}
+\usepackage[style=authoryear, maxcitenames=2, uniquelist=false]{biblatex}
+\addbibresource{comment_sources.bib}
+% \usepackage{tikz}
+% \usetikzlibrary{calc}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{appendixnumberbeamer}
+
+% \usepackage{bm}
+
+
+\newcommand{\treati}[0]{p58-p86}
+\newcommand{\coni}[0]{p27-p55}
+\newcommand{\treatii}[0]{p99-p100}
+\newcommand{\conii}[0]{p95-p98}
+
+% highlight text
+% https://tex.stackexchange.com/questions/118410/highlight-terms-in-equation-mode
+\newcommand{\highlight}[1]{%
+  \colorbox{yellow!50}{$\displaystyle#1$}}
+
+% color theme
+% \usecolortheme{beaver}
+
+% no navigation bar
+\beamertemplatenavigationsymbolsempty
+
+% math font
+\usefonttheme[onlymath]{serif}
+\newcommand{\oldepsilon}{\epsilon}
+\renewcommand{\epsilon}{\varepsilon}
+
+% page numbering
+\setbeamertemplate{footline}[frame number]
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% overlays
+% https://www.overleaf.com/learn/latex/Beamer_Presentations%3A_A_Tutorial_for_Beginners_(Part_4)%E2%80%94Overlay_Specifications
+
+% section titles
+\setbeamertemplate{section in toc}[]
+
+\AtBeginSection[] 
+{
+    \begin{frame}[plain, noframenumbering]
+        \frametitle{Table of Contents}
+        \tableofcontents[currentsection]
+    \end{frame}
+}
+
+% final slides
+\AtEndDocument{
+}
+
+
+\title[Comments]{Discussion on Optimal Carbon Tax and Endogenous Longevity}
+
+\subtitle{Final Thesis Seminar}
+
+\author[Jack Xie]{
+    Jack (Quan Cheng) Xie
+    }
+
+\institute[Uppsala University]{
+    Master Program in Economics \\
+    Uppsala University
+}
+
+\date{May 15, 2023}
+
+\begin{document}
+
+\begin{frame}[plain, noframenumbering]
+    \titlepage
+\end{frame}
+
+\setbeamercovered{invisible}
+% \setbeamercovered{transparent}
+    
+    \begin{frame}{Thesis Overview}
+        
+        \textbf{Overview}
+        \begin{itemize}
+            \item
+            Overlapping generations model accounting for environmental effects of pollution on production and longeivity.
+
+            \item 
+            Analyzes Pigouvian carbon tax in economies with different consumption levels.
+        \end{itemize}
+
+        \textbf{Model features}
+
+        \begin{itemize}
+            \item
+            Two intermediary good firms, clean and dirty. Dirty firm emit pollution $P_t$.
+
+            \item 
+            One final goods firm with environmental damage function on production $D(T_t)$ from temperature $T_t = \theta \ln P_t$, a function of pollution.
+
+            \item 
+            Representative agents live for two periods, young and old. Survival probability in old age $\phi(P_t)$.
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Main Results}
+        \begin{itemize}
+            \item
+            Two sources of negative externalities: marginal damages on production and local health costs. Optimal tax formula:
+
+            \begin{figure}
+                \includegraphics[width=0.9\textwidth]{comment/tax.png}
+            \end{figure}
+
+            \item
+            \textbf{Proposition 1.} If $u(0) = 0$, optimal carbon tax takes in account of both production and local health costs.
+
+            \item 
+            \textbf{Proposition 2.1.} If $u(0) < 0$, in poor economies where $c \in (\underline c, \bar c)$ such that $u(\underline c) = 0$ and $u(\bar c) - u'(\bar c)\bar c = 0$, optimal carbon tax is lowered at expense of health costs. In rich economies, carbon tax captures.
+            
+            \item 
+            \textbf{Proposition 2.2.} If $u(0) < 0$, in rich economies where $c > \bar c$, optimal carbon tax is should capture local health costs.
+
+            \item 
+            \textbf{Proposition 2.3.} In transitional economy, optimal carbon tax fall in the middle of poor and rich economies.
+            
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Comments on Assumptions}
+
+        \begin{itemize}
+            \item
+            \textbf{Motivation for damage function assumptions.} 
+            \textcite{dao2018fiscal} provide stylized facts about environmental quality and life expectancy to motivate model, which may be useful to reiterated. What is the motivation for using damage function on production?
+
+            \item
+            \textbf{Relate results of Proposition 2 to stylized facts.}
+            The findings on lower optimal carbon tax in poorer economies is very interest. Can this be related to empirical findings?
+            
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Comments on Analysis}
+
+        \begin{itemize}
+            \item 
+            \textbf{Proof of sign of local health costs.}
+            For section 4.1 case $u(0) = 0$, is it immediate that $u(c) - u'(c) c > 0$ if $u(0) \ge 0$ and $u(\cdot)$ is strictly concave. This is shown graphically, but a general proof be offered?
+
+            \item 
+            \textbf{Interpretation of local health cost.}
+            Can more interpretation be provided for this the local health cost of emissions in equation (21)?
+            \begin{figure}[!h]
+                \centering
+                \includegraphics[width=\textwidth]{eq}
+            \end{figure}
+            Under what conditions is $u(c) - u'(c)c$ negative?
+            
+        \end{itemize}
+        
+    \end{frame}
+
+    \begin{frame}{Other Comments}
+        \begin{itemize}
+            \item
+            \textbf{Background on Pigouvian Taxes.}
+            May be helpful to discuss background on Pigouvian taxation and its optimality arguments. How does it eliminate negative externalities? Does it result in deadweight loss?
+
+            \item 
+            \textbf{Discussion about assumptions of $u(0) \lesseqgtr 0$.}
+            What are the implications of assuming $u(0) \lesseqgtr 0$ and the assumption of zero utility when individual is dead? Discuss appropriateness of assumption?
+
+            \item 
+            \textbf{Discussion around determinants of poor and rich economies in the model.}
+            For section 4.2 discussing cases where $u(0) < 0$, under what conditions would we end up in a poor or rich economy of the model? Are the determinants endogenous?
+
+            \item 
+            \textbf{Simulation.} In future work, it would be interesting to see simulated results of this model.
+            
+        \end{itemize}
+    \end{frame}
+
+\end{document}

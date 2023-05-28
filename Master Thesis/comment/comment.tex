@@ -1,0 +1,152 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{amssymb, amsmath, amsthm} % math symbols
+\usepackage{xcolor}
+\usepackage{appendix}
+\usepackage{pdfpages}
+\usepackage{caption, subcaption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{bbm}
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=black,
+    citecolor=blue
+    ]{hyperref}
+\usepackage[style=authoryear]{biblatex}
+\addbibresource{comment_sources.bib}
+
+% indicator function
+\newcommand{\ind}{\mathbbm{1}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PS}{\mathcal{P}}
+\renewcommand{\L}{\mathcal{L}}
+
+% paragraph /indent spacing
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0pt}
+
+
+\begin{document}
+    
+    Comments on \textit{Optimal Carbon Tax and Endogenous Longevity}
+    % \hfill
+    \newline
+    Jack (Quan Cheng) Xie
+    \newline
+    15 May 2023
+
+
+    % \section{Overview}
+    \bigskip
+    \textbf{Overview}
+    
+    This paper develops an overlapping generations (OLG) model accounting for environmental effects of pollution on production and longevity and analyzes the Pigouvian carbon tax in economies of different consumption levels.
+    
+    The model features two intermediary goods firm, clean and dirty, and one final goods firm where production is affected by environmental damage from the pollutants of the dirty firm. The representative agent in each generation lives for two periods, young and old, where the survival probability in the old period is a function of the pollution stock from the dirty firms.
+
+    In the social planner's steady state, there are two main sources of negative externalities, which are the present value of marginal damages on production and on old-age welfare. The Pigouvian tax is set to offset the social cost. Under a utility specification where any consumption results in positive utility $u(0) \ge 0$, the optimal carbon tax takes in account of both production damages and local health costs of pollution. Under a utility specification where $u(0) < 0$, rich countries with old age consumption level $c \ge \bar c$ such that $u(\bar c) = u'(\bar c) \bar c$ have the same optimal tax as the previous case, poor economies with low consumption levels $c \in (\underline c, \bar c)$ where $u(\underline c) = 0$ reduce the optimal carbon tax at the expense of old-age welfare, and transitional economies that changes from poor to rich or vice versa have optimal tax rate in between. 
+
+
+    \bigskip
+    \textbf{Main Comments}
+
+    \begin{itemize}
+        \item 
+        The structure of the paper is very clear, and each component is introduced with good detail. The analysis is impressive, and well structured and easy to follow. The results in proposition 2 on the optimal carbon taxes in economies with different consumption levels is very interesting.
+
+        \item 
+        \textbf{Relating proposition 2 to stylized facts.}
+        
+        It may be good to relate this propositions to stylized facts about rich and poor economies. This seems very plausible that poorer countries have lower carbon taxes.
+        
+        % \item 
+        % It would be helpful to more detail key assumptions and features of the model in the beginning that differ from previous literature, especially that from \textcite{dao2018fiscal}.
+
+        \item 
+        \textbf{Motivation for damage function assumptions.}
+        
+        The main departure from the model in \textcite{dao2018fiscal} appears to be the addition of the damage function on the finished goods firm.
+        
+        I think the paper would improve if it provides more motivation on assumption of the damage function on production and on longevity. \textcite{dao2018fiscal} contains a section on stylized facts describing environmental quality and life expectancy which may be cited. Are there stylized facts from empirical work to support the use of a damage function?
+
+        
+        \item 
+        \textbf{Proof of sign of local health costs.}
+        
+        It would be helpful to offer a general proof of $u(c) - u'(c) c > 0$ where $u(0) \ge 0$ and $u(\cdot)$ is strictly concave, and behaviour of $u(c) - u'(c) c$ in cases where $u(0) < 0$. These statements seem plausible but is not immediately seen.
+
+        \item 
+        \textbf{Interpretation of local health cost.}
+        
+        For equation (21), the damage on production is quite readily interpretable, since it appears to just equal to $-\frac{\partial Y_t}{\partial P_t}$.
+        \begin{figure}[!h]
+            \centering
+            \includegraphics[width=\textwidth]{comment/eq.png}
+        \end{figure}
+        However, for the local health costs of emissions, it may be helpful to try to offer some interpretation of this expression. For example, what does it mean when it is negative? We have that
+        \[
+            u(c) - u'(c) c \le 0
+            \implies
+            u(c) \le u'(c) c 
+            \implies
+            1 \le \frac{d u}{d c}
+            \frac{c}{u(c)},
+        \]
+        so elasticity is greater than 1. Does that mean anything?
+        
+        \item 
+        \textbf{Background on Pigouvian Taxes.}
+        
+        It may be helpful to expand on the background of Pigouvian tax and its optimality argument. Does the Pigouvian tax remove the effects of negative externalities? Does it create dead-weight loss? Although this is perhaps common background for more advanced economists, it might be nice for a master level thesis to provide more background on these concepts to the reader.
+
+
+
+        \item 
+        \textbf{Discussion around cases of $u(0) \lesseqgtr 0$.}
+        
+        A discussion expanding on the implications are of assuming functional forms where $u(0) \ge 0$ and $u(0) < 0$ may be quite interesting. It seems like a very subjective moral judgement about whether consuming anything is better than ``being dead.'' Is this really an appropriate assumption?
+        
+        \item 
+        \textbf{Discussion around poor and rich economies in the model.}
+        
+        As a discussion about proposition 2, it may be interesting to discuss under what conditions in this model we would fall in the case of a poor economy or rich economy. If it depends on steady state consumption, what are the parameters that would affect consumption (technology, endowment?)
+
+
+        \item 
+        \textbf{Possible simulation results.}
+        
+        In future work, it would be interesting to see results of simulations of model that solve for the optimal tax rates in different economies. Although it is likely not feasible in the remaining time of the thesis project, it would be interesting to have a concrete example of how carbon taxes differs with different calibrations based on this model.
+        
+    \end{itemize}
+
+
+    \bigskip
+    \textbf{Minor comments}
+
+    \begin{itemize}
+
+        \item 
+        Some more specific details on elements of the model are attributed to \textcite{dao2018fiscal}, \textcite{nordhaus2014question}, and \textcite{conley1976value} would be nice, with perhaps a short summary of these works in the introduction or literature review. 
+
+        
+        \item 
+        The structure may be clearer if temperature $T_t$ and pollution stock $P_t$ are defined before damage function $D(T_t)$ and survival function $\phi(P_t)$.
+        
+        \item 
+        Combining constraints (13), (17), and (18) may simplify the structure a bit. Capital constraint in equation (15) should also be mentioned to be assumed to be binding. Maybe some arguments can be made (e.g., no free-disposal) for why assuming a binding constraint is appropriate.
+        
+    \end{itemize} 
+    
+    \printbibliography
+    
+\end{document}

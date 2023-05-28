@@ -1,0 +1,36 @@
+\clearpage
+\section{Social Welfare Weights}
+
+    % Based on previous elasticity estimates between 0.2 to 0.62 from \textcite{dof2010reponse}, and between 0.6-0.8 for the top income percentiles in \textcite{smart2015taxation} and \textcite{milligan2015taxation}, and the higher comprehensive income estimated average elasticities between 0.87 and 1.89 from the previous section.
+    
+    Figure \ref{fig:gmsww-ctinc} presents the estimated marginal social welfare weights according to equation \eqref{eqn:gX}. I calibrate the social weights calculations with equally incremented elasticities between $0.2$ and $1.2$ to capture a range of elasticity scenarios consistent with estimates in previous literature and estimates in the previous section. The larger the elasticity, the more exaggerated the shape of the welfare function. Although some estimates in the previous section are even higher, this range captures the sensitivity of the welfare function to changes in the elasticities calibration. To represent the policy maker's beliefs about responses to taxation, I also use a calibration with varying elasticities across income percentiles based on estimates from the \textcite{dof2010reponse} shown in Table \ref{tab:dof-elas}. 
+
+    The shape of the welfare weight function is consistent across the observed years. The welfare weights are relatively flat across the middle of the income distribution, declining slowly from the 20th to 70th percentile even for high elasticities. However, the highest weights are near the bottom of the distribution, hinting at a small degree of Rawlsianity. Interestingly, at the upper end of the income percentiles the welfare weights drop sharply. For moderately large elasticity calibrations, the welfare weights for the top of the distribution are even negative, which indicate adverse social preferences to high incomes that may be non-Pareto efficient. Notably, the welfare weights for the highest income earners become extremely negative in 2016 compared to other years. This post-reform drop is more accentuated in the higher elasticity scenarios. % \textcite{bastani2017political} also find negative marginal welfare weights for top incomes in Sweden.
+
+
+    % \begin{landscape}
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=\linewidth]{attachments/figures/gmsww-order_5-ctinc}
+        \caption{Marginal social welfare weights based on comprehensive income. Horizontal axis is in percentiles.}
+        \label{fig:gmsww-ctinc}
+    \end{figure}
+    % \end{landscape}
+    
+    Figure \ref{fig:gmsww-trend-ctinc} shows the trends in the inverse social welfare weights for different income percentiles over time. For top income percentiles above p99, there is a decline in welfare weights over time, accentuated in the the post-reform year 2016. However, in higher elasticity scenarios, this drop is followed by a subsequent reversal in 2017. The welfare weight trends for the lower percentile groups are relatively stable over time. Interestingly, in high elasticity scenarios welfare weights decline for the lower percentiles and sharply increases for top income earners in 2017, and appears to begin returning to pre-reform levels. This may indicate that the income distribution adjusts to the tax policy reform over time. It may be informative to see how the trends evolve over a longer time frame, although the trends are likely experience a regime change in 2020 due to the COVID-19 pandemic.
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\linewidth]{attachments/figures/gmsww-order_5-trend-ctinc}
+        \caption{Time trends of marginal social welfare weights across income percentiles. The red vertical line indicates the tax reform threshold.}
+        \label{fig:gmsww-trend-ctinc}
+    \end{figure}
+    
+
+\subsection{Welfare weights based on capital gains and earnings}
+
+    Figures \ref{fig:gmsww-capgn} and \ref{fig:gmsww-earng} in the appendix show the modified welfare weights based on pure capital gains and earnings in \eqref{eqn:tilde_g} using the same elasticity calibrations as \ref{fig:gmsww-ctinc}. Appendix figures \ref{fig:gmsww-capgn-trend} and \ref{fig:gmsww-earng-trend} show the time trends across income percentiles. Although the elasticity estimates in the previous section suggest that capital gains and earnings elasticities may be negative, for now I focus on cases of positive elasticity. Since the modified tax elasticities are directly proportional to the marginal welfare weights in the inverted welfare weights formulas \eqref{eqn:tilde_g}, negative elasticities result in flipped welfare weight schedules along the horizontal axis.
+
+    The earnings based welfare weights in Figure \ref{fig:gmsww-earng} exhibit the same visual characteristics as the comprehensive income welfare weights. This is sensible as earnings is the largest component of comprehensive income and the distributions are quite similar.
+    
+    However, the capital gains based welfare weights in Figure \ref{fig:gmsww-earng} are markedly different. The welfare weights begin above the 90th percentile, where capital gains are positive, due to the log transformations on capital gains used to derive the distribution elasticity. The flat tail at the beginning is likely due to the high concentration of individuals with small capital gains, in which case the elasticity of the distribution is near zero. The welfare weights then begin to rise around the 95th percentile and oscillates in two cycles of contracting periods before falling off at the very top of the capital gains distribution. The irregular shape of the weights distribution may be an artifact of the distribution elasticity estimation, or may reflect complex and irregular social consequences of capital redistribution within a comprehensive taxation system, in terms of the individuals who receive the highest weights. The shape of the welfare function is consistent across the observed years, and also exhibit aversion to high incomes due to negative weights that is accentuated in 2016. 

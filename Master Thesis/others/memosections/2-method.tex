@@ -1,0 +1,196 @@
+
+\section{Data and methodology}
+
+    In order to estimate the local marginal weights $g_X(y)$ in equation \eqref{eqn:gX}, I will require (i) the distribution of comprehensive incomes to estimate the Pareto parameters $\alpha_X(x)$ and $\rho_X(x)$, (ii) the marginal tax rates $T_X'(x)$, and (iii) appropriate estimates of the elasticity of taxable income $e_X(x)$. In this section I summarize my data set and the methodology surrounding each component.
+
+\subsection{Income distribution}
+
+    I use the \citetitle{cis} (CIS) from 2012 to 2018 created by Statistics Canada the main data set. The CIS is an annual nationwide survey of income information and demographics of Canadian individuals. The target population of the survey is all Canadian residents except people living in Aboriginal reserves and settlements, the institutionalized population, and households in extremely remote or low population density areas. The survey participants are randomly selected from the population using a sophisticated probability safmpling method to capture representative characteristics of the population. Although the response to the survey is voluntary, individuals are assigned sampling weights that adjust for non-responses.
+
+    I compile all published surveys from 2012 to 2018 to create a repeated cross-sectional data set of individual incomes and demographics. Income information is collected from tax records for all participants aged 16 and above. In this memo, I use the broadest possible population sample with income data. However, I will likely restrict the age-group and other characteristics for the final analysis in my thesis.
+    
+    Based on the data documentation and information from the Canadian Revenue Agency, I construct the comprehensive income measure $X_{it}$ with the formula,
+    \begin{align}
+        X_{it} = \text{Taxable capital gains}_{it} + \text{Market income}_{it} - \text{Other income}_{it} + \text{Other taxable income}_{it}.
+    \end{align}
+    Taxable capital gains is capital gains after applying the inclusion rate of 50\%. Market income includes from earnings, investments, retirement pensions, and ``other'' income. Since other income includes non-taxable and taxable source, I remove this income source and add back the taxable portion.
+
+    Figure \ref{fig:cinc-hist} summarizes the weighted distribution of comprehensive taxable income across the survey years. To calculate $\alpha_X(x)$ and $\rho_X(x)$, I will use kernel density estimation to fit the yearly income distributions.
+    % Then I can fit a $p$-order polynomial regression to estimate a differentiable approximation of the distribution function,
+    % \begin{align}
+    %     \log \hat h_X(x_j) = \sum_{i=0}^p \alpha_0 (\log x_j)^{p} + \eta_j
+    % \end{align}
+    % where $\hat h_X(x_j)$ is the estimated density.
+    
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\textwidth]{figures/ctinc-bins_51.png}
+        \caption{Distribution of comprehensive taxable income}
+        \label{fig:cinc-hist}
+    \end{figure}
+
+\subsection{Marginal tax rates}
+
+    Canada has a progressive federal income tax system. From 2001 to 2015, the Canadian tax schedule had four tax brackets with marginal rates of 15\%, 22\%, 26\%, and 29\%. The income thresholds for the tax brackets are adjusted every year.
+    
+    In 2016, the newly elected government implemented a tax reform which decreased the marginal tax rate of the second tax bracket to 20.5\% and added the fifth tax bracket with 33\% marginal tax rate. The marginal rates of the tax schedule has remained unchanged until 2018, the most recent year in the the dataset. Figure \ref{fig:tax-rates} shows the federal tax schedule before and after the 2016 income tax reform. I plan to use the tax reform to estimate the elasticity of taxable income, assigning individuals in the income percentiles affected by the tax reform to treated groups. The income characteristics of the treated groups are summarized in table \ref{tab:taxgp}.
+
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\textwidth]{figures/can_tax_rates.png}
+        \caption{Federal tax schedule}
+        \label{fig:tax-rates}
+    \end{figure}
+    
+
+\subsection{Elasticity of Taxable Income}
+
+    The final component of the inverted tax exercise is the estimated elasticity of taxable income (ETI). \textcite{bastani2017political} suggests two method of calibrating the ETI. The first method is to use estimates from literature, in which case the inverted weights $g_X(x)$ can be interpreted as the ``inequality deflators'' in \textcite{hendren2014inequality} where $g_X(x)h_X(x)$ represents the surplus to the economy for a one dollar surplus to an individual at income level $X_i = x$. The second method is to use elasticities used by policy makers. Assuming that the ETI estimates correctly reflect policy makers beliefs about the tax response, the resulting inverted weights would represent their redistributive preferences.
+
+    I examine recent literature estimating ETI in Canada from academia and public institution. Then I describe an empirical strategy to estimate the ETI with my own data set.
+
+\subsubsection*{Estimates in recent literature}
+
+    Recent literature estimating ETI in Canada include \textcite{milligan2015taxation} and \textcite{dof2010reponse}. \textcite{saez2012elasticity} also survey the econometric methodologies and results of the tax elasticities literature.
+    
+    \textcite{milligan2015taxation} uses provincial and time variations in marginal tax rates from 1988 to 2011 to estimate tax responses. They find income share elasticities of 0.689 for individuals with top 1\% total income \footnote{Total income is defined as market income plus government transfers. \textcite{milligan2015taxation} also estimate elasticities using market income with estimate of 0.964.} without capital gains. When including capital gains in the income definition, the elasticity increases to 0.817, though they argue that the increase is transitory and due to the dynamics of capital realization. The authors also mention that the elasticity estimated on income share is more relevant to studying the effect of taxation on the income distribution rather than of individuals responses.
+
+    The \textcite{dof2010reponse} provides estimates from the policymaker's perspective. The authors used two specifications to estimate tax responses to marginal tax rates from the late 1990s to early 2000. The first method is a panel approach exploiting variations across provinces and time. The second method is an aggregate income share which is the same as in \textcite{milligan2015taxation}. 
+    Estimates of the two methods are similar, with an elasticity of 0.62 to 0.72 for the top 1\% taxable income earners, and an average elasticity of 0.19 for the top 10\%.
+
+    Other studies of tax responsiveness in Canad include \textcite{saez2005evolution}, which estimates elasticities of 0.476 for the top 1\% and 0.299 for the top 0.1\% based on income shares from 1920 to 2000. \textcite{sillamaa2001effect} estimates elasticity of gross income of 0.26 using a panel regression and a 1987-1988 tax reform.
+
+\subsubsection*{Estimation strategies}
+
+    To support the internal validity of the ETI calibration, I will exploit the 2016 tax reform to estimate tax elasticities using a repeated cross-sectional difference-in-differences (DiD) approach outlined in the survey by \textcite{saez2012elasticity}. I also propose a staggered DiD extension that \textcite{miao2022earnings} applied to a 2016 Swedish tax reform.
+
+    Let $\tau_{it}=T_X'(X_{it})$ be the marginal tax rate faced by individual $i$ at time $t$. Consider the simple estimation equation
+    \begin{align}
+        \log X_{it} = e_X \log (1 - \tau_{it}) + \epsilon_{it}
+    \end{align}
+    where $e_X = d \log X_{it} / d \log (1 - \tau_{it})$ is the estimator for the tax elasticity. For $e_X$ to be unbiased requires marginal tax rates to be uncorrelated with omitted variables in the error term. There is also an endogeneity problem, as the marginal tax rate $\tau_{it}$ is a function of income $X_{it}$. The endogeniety problem can be solved by using an exogenous policy change in tax rate structures to instrument the marginal tax rate $\log(1-\tau_{it})$. Then the tax response can be estimated by comparing the log incomes of groups who are affected by the policy change with comparable groups that are not affected.
+
+    Table \ref{tab:taxgp} shows income percentiles of the second and fifth tax brackets affected by the tax reform by year. The income percentile of the groups do not change significantly from year to year. From 2012 to 2018, the second tax bracket comprised of the 68th to 90th percentile group. From 2016 to 2018, the years after the fifth tax bracket was introduced, the income in the fifth income bracket was the 99th percentile group.
+    
+    \begin{table}[!h]
+        \centering
+        
+        \caption{Tax bracket income percentiles}
+    
+        {\subcaption{Second tax bracket}
+        \input{tables/taxgp2}
+    
+        \vspace{0.5em}
+        \subcaption{Fifth tax bracket}
+        \input{tables/taxgp5}}
+
+        \label{tab:taxgp}
+    \end{table}
+
+    The 68 to 90th and the 99th percentile group affected by the marginal tax rate changes may then be used as treatment groups for the estimation, with other income percentiles groups in tax brackets unaffected by the tax reform serving as control groups. For pre-reform and post-reform periods $t \in \{2015, 2016\}$, I will estimate the reduced form of the 2SLS DiD regression,
+    \begin{align}
+        \log X_{it}
+        =
+        \beta D_{it}
+        + \mu D_{i}
+        + \delta_t
+        + \theta M_{it}
+        + \epsilon_{it},
+        \label{eqn:DiD}
+    \end{align}
+    where the indicator $D_{it}=1$ if individual $i$ is in the treatment income percentile group and $t = 2016$ and $D_{it}=0$ otherwise, the indicator $D_i=1$ if individual $i$ is in the treatment income group and $D_i = 0$ if in the control group, $\delta_t$ is the time fixed effect, and $M_{it}$ is a vector of observable characteristics included in the dataset such as gender, age group, province,  marital status, education level, and income source, and employment variables. The elasticity for each treatment group may then be empirically estimated with the Wald estimate
+    \begin{align} 
+        e_{X}
+        =
+        \frac{
+            \Delta E\big[
+                \log X_{it}
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta E\big[
+                \log X_{it}
+                | M_{it}, D_i=0
+            \big]
+        }{
+            \Delta E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=0
+            \big]
+        },
+        \label{eqn:elas-est}
+    \end{align}
+    where $\Delta$ is the post-reform and pre-reform period time difference operator such that $\Delta E[x_t \,|\, M_{it}, D_{it}] = E[x_t  \,|\, M_{it}, D_{it}, t = 2016] - E[x_t \,|\,  M_{it}, D_{it}, t = 2015]$ for any time-dependent variable $x_t$.
+    
+    Two identifying assumptions are required for an unbiased estimate of elasticity with \eqref{eqn:elas-est}, the \textit{parallel trends assumption} and the \textit{constant group composition assumption}. The parallel trends assumption requires that the treatment and control groups would have the same trends in the outcome variables absent the 2016 reform. Figure \ref{fig:cinc-trends} plots the trends of the income groups of the two tax brackets affected by the tax reform and the other tax bracket groups which may be used as control groups. As the pre-trends are roughly the same, the parallel trends assumption may hold. The constant group composition assumption requires that the reform does not cause non-random compositional changes in the treatment and control groups. This can be tested by checking the composition of observable characteristics in the treated and control groups before and after the reform.
+
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.7\textwidth]{figures/ctinc-trends.png}
+        \caption{Treatment groups trends}
+        \label{fig:cinc-trends}
+    \end{figure}
+
+    If the parallel does not hold, \textcite{saez2012elasticity} suggest a regression pooling pre-reform and post-reform years, where for all years $2012 \le t \le 2018$, with the reduced form
+    \begin{align}
+        \log X_{it}
+        =
+        \beta D_{it}
+        + \delta_t
+        + \kappa_C \cdot t
+        + \kappa_T \cdot t \cdot D_{i}
+        + \theta M_{it}
+        + \epsilon_{it},
+        \label{eqn:DiD-pooled}
+    \end{align}
+    where in this case $D_{it} = 1$ if individual $i$ is in the treatment group and $t \ge 2016$ and $D_{it} = 0$ otherwise, $\kappa_c$ and $\kappa_T$ are time trends for control and treated groups, and other variables are the same as defined in \eqref{eqn:DiD}. The elasticity can then be estimated with a similar Wald estimator as \eqref{eqn:elas-est} where the time difference operator $\Delta$ is defined as $\Delta E[x_t \,|\, M_{it}, D_{it}] = E[x_t  \,|\, M_{it}, D_{it}, t \ge 2016] - E[x_t \,|\,  M_{it}, D_{it}, t < 2016]$ for any time-dependent variable $x_t$.
+    
+    I may also use a staggered DiD approach similar to the specification used \textcite{miao2022earnings}, with the reduced-form estimation equation
+    \begin{align}
+        \log X_{it}
+        =
+        \sum_{s=2012}^{2014}
+        \beta_s^\text{pre} D_{ist}
+        +
+        \sum_{s=2016}^{2018}
+        \beta_s^\text{post} D_{ist}
+        + \mu D_{i}
+        + \delta_t
+        + \theta M_{it}
+        + \epsilon_{it},
+        \label{eqn:DiD-stag}
+    \end{align}
+    where the indicator $D_{ist}=1$ if individual $i$ is in the treatment income percentile group and the period is $t=s$, and $D_{ist}=0$ otherwise, and the other variables are defined the same as in the simple DiD regression \eqref{eqn:DiD}. The tax elasticities are then derived with the Wald estimate
+    \begin{align} 
+        e_{X_t}
+        =
+        \frac{
+            \Delta_t E\big[
+                \log X_{it} | M_{it}, D_i=1
+            \big]
+            -
+            \Delta_t E\big[
+                \log X_{it}
+                | M_{it}, D_i=0
+            \big]
+        }{
+            \Delta_t E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta_t E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=0
+            \big]
+        },
+        \label{eqn:elas-est2}
+    \end{align}
+    for post-reform years $t \ge 2016$, where $\Delta_t$ is the time difference operator between year $t$ and the base pre-reform year $2015$.
+    
+    The same identifying assumptions are required for \eqref{eqn:elas-est2} as in the simple DiD Wald estimator in \eqref{eqn:elas-est}, which can be checked using the same identification tests. With the staggered DiD specification, we can further support the parallel trends assumption by verifying that the pre-reform estimates $\beta_t^\text{pre}$ for $t < 2015$ are not significantly different from zero.

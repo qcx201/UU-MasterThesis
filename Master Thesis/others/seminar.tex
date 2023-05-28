@@ -1,0 +1,543 @@
+\documentclass{beamer}[12pt]
+
+\usepackage{amssymb, amsmath, mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{accents}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=blue,      
+    urlcolor=blue,
+    citecolor=blue
+    }
+\usepackage[style=authoryear, maxcitenames=2, uniquelist=false]{biblatex}
+\addbibresource{sources.bib}
+% \usepackage{tikz}
+% \usetikzlibrary{calc}
+
+\usepackage{caption}
+\usepackage{subcaption}
+% \usepackage{bm}
+
+% highlight text
+% https://tex.stackexchange.com/questions/118410/highlight-terms-in-equation-mode
+\newcommand{\highlight}[1]{%
+  \colorbox{yellow!50}{$\displaystyle#1$}}
+
+% color theme
+% \usecolortheme{beaver}
+
+% no navigation bar
+\beamertemplatenavigationsymbolsempty
+
+% math font
+\usefonttheme[onlymath]{serif}
+\newcommand{\oldepsilon}{\epsilon}
+\renewcommand{\epsilon}{\varepsilon}
+
+% page numbering
+\setbeamertemplate{footline}[frame number]
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% overlays
+% https://www.overleaf.com/learn/latex/Beamer_Presentations%3A_A_Tutorial_for_Beginners_(Part_4)%E2%80%94Overlay_Specifications
+
+% section titles
+\setbeamertemplate{section in toc}[]
+
+\AtBeginSection[] 
+{
+    \begin{frame}[plain, noframenumbering]
+        \frametitle{Table of Contents}
+        \tableofcontents[currentsection]
+    \end{frame}
+}
+
+% final slides
+\AtEndDocument{
+}
+
+\title[Implied Redistributive Preferences in Canada]{Implied Redistributive Preferences in Canada}
+
+\subtitle{Thesis Memo Seminar}
+
+\author[Jack Xie]{
+    Jack (Quan Cheng) Xie
+    }
+
+\institute[Uppsala University]{
+    Master Program in Economics \\
+    Uppsala University
+}
+
+\date{March 21, 2023}
+
+\begin{document}
+
+\begin{frame}[plain, noframenumbering]
+    \titlepage
+\end{frame}
+
+\begin{frame}{Introduction}
+
+    Optimal tax models typically  maximize a social welfare function defined by weighted aggregation of individual utilities.
+    
+    Normative assumptions about  \textbf{welfare weights}: utilitarian and Rawlsian social preferences.
+
+    \pause
+    Positive perspective: what are society's \textbf{\textit{redistributive preferences?}}
+
+    \pause
+    ``Inverse'' optimal tax approach: assuming governments set taxes optimally, social welfare weights can be imputed.
+    \begin{itemize}
+        \item
+        Inform assumptions in optimal tax theory.
+
+        \item
+        Compare redistributive preferences between economies with differing income distribution and tax responsives.
+    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}{Thesis Proposal}
+
+    \textbf{Thesis plan:}
+    \begin{itemize}
+        
+        \item
+        Inverse optimal tax exercise for Canadian federal comprehensive tax system from 2012 to 2018.
+
+        \item
+        Estimate elasticities of taxable income required for inversion.
+
+        \item
+        Analyze differences in capital and labor income redistributive preferences.
+        
+    \end{itemize}
+    
+    
+\end{frame}
+
+\section{Theoretical Framework}
+
+% \begin{frame}{Individual}
+
+%     Continuum of individuals $I = [0, 1]$. Each individual $i \in I$ maximizes discounted utility
+%     \begin{align}
+%         \sum_ U_i(c_t, k_t, z_t)
+%         =
+%         c + a_i(k) - b_i(z)
+%     \end{align}
+%     where $c, k, z$ are consumption
+
+% \end{frame}
+
+\begin{frame}{Social Welfare Problem}
+
+    Government chooses tax policy $T(Y_i, Z_i)$ to maximize social welfare
+    \begin{align}
+        \max_{T(Y_i, Z_i)}
+        \int_{i \in I}
+        w_i
+        U_i(C_i, K_i, Z_i)
+        \,di
+        \quad s.t. \quad
+        \int_{i \in I}
+        T(Y_i, Z_i)
+        di
+        =
+        0.
+    \end{align}
+    where $w_i$ is assigned social welfare weight and $C_i, Y_i = R_i K_i, Z_i$ are optimal consumption, capital gains, and labor income given tax policy $T(Y_i, Z_i)$ for individual $i\in I$. \visible<2->{\textbf{Assumptions:}}
+    \begin{itemize}
+        \onslide<2->{
+        \item
+        % \[
+        %     U_i(c, y, z) = c + a_i(y/r) - b_i(z), \quad k = y/r
+        % \]
+        Utility is linear in consumption so that the general marginal social welfare weight (GMSWW) from \textcite{saez2016generalized} is $\boldsymbol{g_i} = w_i \partial U_i / \partial c = \boldsymbol{w_i}$.
+        }
+        \onslide<3>{
+        \item
+        Welfare weights are normalized so $\int_{i\in I}g_i = E_i[g_i] = 1$.
+        }
+    \end{itemize}
+    
+\end{frame}
+
+% \setbeamercovered{invisible}
+\setbeamercovered{transparent}
+
+\begin{frame}{Optimal Tax Formulas}
+    
+    Consider \alt<5>{comprehensive tax system}{\textbf{comprehensive taxation}} $T(Y_i, Z_i) = T_Y(X_i)$ where $X_i = Y_i + Z_i$ capital and labor income are taxed in same schedule.
+    
+    The optimal \alt<5>{marginal comprehensive tax rate}{\textbf{marginal comprehensive tax rate}}
+    from \textcite{saez2018simpler} is
+    \begin{align}
+        T_X'(x)
+        &=
+        \frac{
+            1-\alt<2>{\boldsymbol{\color{blue}\bar G_X(x)}}{\bar G_X(x)}
+        }{
+            1-\alt<2>{\boldsymbol{\color{blue}\bar G_X(x)}}{\bar G_X(x)}
+            +
+            \alt<3>{\boldsymbol{\color{blue}\alpha_X(x)}}{\alpha_X(x)}
+            \alt<4>{\boldsymbol{\color{blue}e_X(x)}}{e_X(x)}
+        }
+        \alt<1,5>{.}{,}
+    \end{align}
+    \only<1-2>{\visible<2>{
+        where average GMSWW for income level $X_i = x$ is
+        \[g_X(x) = E[g_i \,|\, X_i = x],\]   
+        and \textbf{average GMSWW for} $\boldsymbol{X_i > x}$ is
+        \[\boldsymbol{\color{blue} \bar G_X(x)} = \frac{E[g_X(X_i) | X_i > x]}{1 - H_X(x)}.\]
+    }}
+    \only<3>{
+        where
+        \[\boldsymbol{\color{blue}\alpha_X(x)} = \frac{x h_X(x)}{1 - H_X(x)}\]
+        is the \textbf{Pareto parameter} with CDF $H_X(x) = P(X_i \le x)$ and PDF $h_X(x) = H_X'(x)$ of income $X_i$.
+    }
+    \only<4>{
+        where
+        \[\boldsymbol{\color{blue}e_X(x)} =
+            E\bigg[
+            \frac{\partial X_i}{\partial (1 - T_X'(X_i))}
+            \frac{1 - T_X'(X_i)}{X_i}
+            \,\bigg|\,
+            X_i = x
+            \bigg]
+        \]
+        is the average \textbf{elasticity of taxable income} (ETI) for individuals with income level $X_i = x$. 
+    }
+    \only<5>{
+        Similarly for \textbf{separable taxation} $T(Y_i, Z_i) = T_Y(Y_i) + T_Z(Z_i)$, optimal \textbf{marginal capital tax rate} is
+        \begin{align}
+            T_Y'(y)
+            &=
+            \frac{1-\bar G_Y(y)}{1-\bar G_Y(y) + \alpha_Y(y)e_Y(y)},
+        \end{align}
+        and optimal \textbf{marginal labor tax rate} is
+        \begin{align}
+            T_Z'(z)
+            &=
+            \frac{1-\bar G_Z(z)}{1-\bar G_Z(z) + \alpha_Z(z)e_Z(z)}.
+        \end{align}
+    }
+\end{frame}
+
+\begin{frame}{Inverted Welfare Weights}
+    If tax schedule $T_X(x)$ is piece-wise linear, the optimal tax forumla can be inverted to write average GMSWW \textbf{comprehensive income} as
+    \begin{align}
+        g_X(x)
+        &=
+        1 - \frac{T_X'(x)}{1-T_X'(x)}e_X(x)(\alpha_X(x)+\rho_X(x))
+    \end{align}
+    following  \textcite{bastani2017political}, where $\rho_X(x) = \frac{x \alpha_X'(x)}{\alpha_X(x)}$ is the elasticity of the Pareto parameters for $X_i = Y_i + Z_i$.
+    
+    \visible<2>{
+        Similarly, the GMSWWs for \textbf{separable taxation} is
+        \begin{align}
+            g_Y(y)
+            &=
+            1 - \frac{T_Y'(y)}{1-T_Y'(y)}e_Y(y)(\alpha_Y(y)+\rho_Y(y)),
+            \\
+            g_Z(z)
+            &=
+            1 - \frac{T_Z'(z)}{1-T_Z'(z)}e_Z(z)(\alpha_Z(z)+\rho_Z(z)),
+        \end{align}
+        where $\rho_Y(y) = \frac{y \alpha_Y'(y)}{\alpha_Y(y)}$ and $\rho_Z(z) = \frac{z \alpha_Z'(z)}{\alpha_Z(z)}$.
+    }
+\end{frame}
+
+\section{Data and Methodology}
+
+\begin{frame}{Data and Methodology}
+
+    Three ingredients required to impute average GMSWW,
+    \[
+        g_X(x)
+        =
+        1 - \frac{T_X'(x)}{1-T_X'(x)}e_X(x)(\alpha_X(x)+\rho_X(x)).
+    \]
+    \begin{enumerate}
+        \item
+        \textbf{Income distribution:} estimate $h_X(x)$ and $H_X(x)$ to find $\alpha_X(x) = \frac{xh(x)}{1-H(x)}$ and $\rho_X(x) = \frac{x \alpha_X'(x)}{\alpha_X(x)}$.
+
+        \item
+        Observed \textbf{marginal tax rates:} $T_X'(x)$.
+
+        \item
+        Estimates of \textbf{elasticity of taxable income:}
+        \begin{align*}
+            e_X(x)
+            &=
+            E\bigg[
+            \frac{\partial X_i}{\partial (1 - T_X'(X_i))}
+            \frac{1 - T_Y'(X_i)}{X_i}
+            \,\bigg|\,
+            X_i = x
+            \bigg]
+            \\
+            &=
+            E\bigg[
+            \frac{\partial \log X_i}{\partial \log (1 - T_X'(X_i))}
+            \,\bigg|\,
+            X_i = x
+            \bigg].
+        \end{align*}
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{1. Income Distribution}
+    
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{figures/ctinc-bins_51.png}
+    \end{figure}
+
+    \begin{itemize}
+        \item
+        \citetitle{cis} from 2012 to 2018.
+
+        \item
+        Comprehensive income taxation $X_i = 0.5 Y_i + Z_i$, with 50\% inclusion rate for capital gains.
+
+        \item
+        Plan to use kernel density estimation to model income distribution functions $h_X(x)$ and $H_X(x)$.
+    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}{2. Marginal Tax Rates}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.8\textwidth]{figures/can_tax_rates.png}
+    \end{figure}
+
+    \begin{itemize}
+        \item
+        Four federal tax brackets from 2012 to 2015.
+
+        \item
+        Tax reform in 2016 added new 33\% top marginal tax rate. Also lowered second tax bracket rate from 22\% to 20.5\%.
+
+        \item
+        Exploit tax reform to estimate elasticity of taxable income
+    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}{3A. Elasticity of Taxable Income (ETI)}
+    \onslide<1>{
+    Estimates of ETI in Canada: 0.817 for top 1 percent (\cite{milligan2015taxation}) and 0.2 for broader population (\cite{dof2010reponse}).
+    }
+    
+    \onslide<2->{
+    Can exploit 2016 tax reform to estimate elasticity using 2SLS DiD approach following \textcite{saez2012elasticity}. Estimate reduce form
+    \begin{align}
+        \log X_{it}
+        =
+        \beta D_{it}
+        + \mu D_{i}
+        + \delta T_t
+        + \theta M_{it}
+        + \epsilon_{it},
+        \label{eqn:DiD}
+    \end{align}
+    for $t = 2015, 2016$ before and after reform
+    \only<1,2>{where
+    \begin{itemize}
+        \item
+        $D_i$ is a indicator for if individual $i$ is in income percentile group affected by tax reform,
+
+        \item
+        $T_t = \mathbf{1}(t \ge 2016)$ is the post-reform indicator,
+
+        \item
+        $D_{it}= D_i \times T_t$ is treatment indicator,
+
+        \item
+        $M_{it}$ is a vector of covariates.
+    \end{itemize}
+    }}
+    \only<3>{
+    with Wald estimator for ETI:
+    \begin{align*}
+        e_{X}
+        =
+        \frac{
+            \Delta E\big[
+                \log X_{it}
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta E\big[
+                \log X_{it}
+                | M_{it}, D_i=0
+            \big]
+        }{
+            \Delta E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=0
+            \big]
+        },
+    \end{align*}
+    where $\tau_{it} = T_X(X_i)$ and $\Delta$ is the time difference operator
+    \[\Delta E[x_{it} | M_{it}, D_i] = E[x_{it} | M_{it}, D_i, t=2016] - E[x_{it} | M_{it}, D_i, t=2015].\]
+    }
+
+\end{frame}
+
+\begin{frame}{3B. Identifying Assumptions}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.8\textwidth]{figures/ctinc-trends.png}
+    \end{figure}
+    \vspace{-1em}
+    Identifying assumptions:
+    \begin{itemize}
+        \item
+        Parallel trends: treated and control groups trends would be the same absent tax-reform.
+        
+        \item
+        Constant group composition: reform does not cause non-random compositional changes in the treatment and control groups.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{3C. Alternate Specification}
+    If parallel trends fails, \textcite{saez2012elasticity} suggests pooled version of DiD \eqref{eqn:DiD} with reduced form
+    \begin{align*}
+        \log X_{it} = \beta D_{it} + \delta T_t + \mu D_i + \kappa_C \cdot t + \kappa_T \cdot t \cdot D_i + \sigma M_{it} + \epsilon_{it},
+    \end{align*}
+    for $t = 2012$ to $2018$ where
+    \begin{itemize}
+        \item
+        $D_i$ is a indicator of if individual $i$ is in treated group,
+
+        \item
+        $T_t = \mathbf{1}(t \ge 2016)$ is the post-reform indicator,
+
+        \item
+        $D_{it} = D_i \times T_t$ is the treatment indicator,
+
+        \item
+        $M_{it}$ is a vector of covariates,
+
+        \item
+        $\kappa_C$ is time trend for control group
+
+        \item
+        $\kappa_C + \kappa_T$ is time trend for treated group.
+    \end{itemize}
+
+    Use similar Wald estimator with time difference $\Delta$ defined as
+    \[
+    \Delta E[x_{it} | M_{it}, D_i] = E[x_{it} | M_{it}, D_i, t\ge2016] - E[x_{it} | M_{it}, D_i, t<2016].
+    \]
+    
+\end{frame}
+
+\section{Extensions}
+
+\newcommand{\elas}[2]{\frac{\partial #1}{ \partial #2}\frac{#2}{#1}}
+
+\begin{frame}{Separate redistributive income preferences}
+
+    \begin{itemize}
+        \item
+        Isolate preferences for capital and labor income redistribution:
+        \begin{align*}
+            \tilde g_Y(y)
+            &= 1 - \frac{T_X'(0.5 y)}{1-T_X'(0.5 y)} \tilde e_{Y}(y) (\alpha_Y(y) + \rho_Y(y)),
+            \\
+            \tilde g_Z(z)
+            &= 1 - \frac{T_X'(z)}{1-T_X'(z)} \tilde e_{Z}(z) (\alpha_Z(z) + \rho_Z(z)),
+        \end{align*}
+        where
+        \begin{align*}
+            \tilde e_{Y}(y)
+            &=
+            E \left[\elas{Y_i}{1-T_X'(0.5 Y_i)} \bigg| Y_i = y\right],
+            \\
+            \tilde e_{Z}(z)
+            &=
+            E\left[\elas{Z_i}{1-T_X'(Z_i)} \bigg| Z_i = z\right],
+        \end{align*}
+        which are GMSWW for individuals earning only capital gains or labor income earning subject to the comprehensive tax schedule.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Staggered DiD specification}
+
+    Estimate short-run and long-run elasticities following \textcite{miao2022earnings} with reduced form
+    \begin{align*}
+        \log X_{it}
+        =
+        \sum_{s=2012}^{2014}
+        \beta_s^\text{pre} D_{ist}
+        +
+        \sum_{s=2016}^{2018}
+        \beta_s^\text{post} D_{ist}
+        + \mu D_{i}
+        + \delta_t
+        + \theta M_{it}
+        + \epsilon_{it},
+    \end{align*}
+    where the indicator $D_{ist}= D_{it} \times \mathbf{1}(s=t)$ and $\delta_t$ is time fixed effect,
+    with Wald estimator
+    \begin{align*} 
+        e_{X_t}
+        =
+        \frac{
+            \Delta_t E\big[
+                \log X_{it} | M_{it}, D_i=1
+            \big]
+            -
+            \Delta_t E\big[
+                \log X_{it}
+                | M_{it}, D_i=0
+            \big]
+        }{
+            \Delta_t E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta_t E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=0
+            \big]
+        },
+    \end{align*}
+    where $\Delta_t$ for $t \ge 2016$ is post-reform time difference operator
+    \[
+    \Delta_t E[x_{it} | M_{it}, D_i] = E[x_{it} | M_{it}, D_i, t] - E[x_{it} | M_{it}, D_i, t=2015].
+    \]
+    
+\end{frame}
+
+\begin{frame}[plain, noframenumbering]
+    
+    \Large{Thank you.}
+    
+\end{frame}
+
+\begin{frame}[plain, noframenumbering, allowframebreaks]{References}
+
+    \printbibliography
+    
+\end{frame}
+
+
+\end{document}

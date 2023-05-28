@@ -1,0 +1,354 @@
+\documentclass{article}
+\input{preamble.tex}
+
+\title{Notes on inverse-optimal tax literature}
+\author{Jack (Quan Cheng) Xie}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Atkinson (1970)}
+
+    \textit{Atkinson, A. B. (1970). On the measurement of inequality. Journal of economic theory, 2(3), 244-263.}
+    
+    Let $f_Y(y)$ be the frequency distribution (i.e. PMF/PDF) of attribute $Y$ (such as income) of individuals in an economy. Summary statistics such as variance $Var(Y)$, coefficient of variation $\frac{\sqrt{Var(Y)}}{E(Y)}$, and Gini coefficient $G = \frac{E(E( |Y_i - Y_j| ))}{2E(Y_i)}, \; Y_i \overset{iid}{\sim} Y_j \overset{iid}{\sim} Y$\footnote{Gini coefficient is the relative ratio of inequality (area between equality and Lorenze curve divided by area of equality).} do not reveal underlying social welfare preferences.
+
+    Assuming social welfare $U(y)$ is additively separable, inequality should be measured and ranked by $W = E_Y[U(Y)]$.
+
+
+\section{Lockwood and Weinzierl (2016)}
+
+    \textit{Lockwood, B. B., \& Weinzierl, M. (2016). Positive and normative judgments implicit in US tax policy, and the costs of unequal growth and recessions. Journal of Monetary Economics, 77, 30-47.}
+
+    Trilemma:
+    \begin{itemize}
+        \item
+        Inverse-optimum accurately reflect MSWWs;
+        \item
+        Elasticity of taxable income (ETI) lines within conventional ranges; 
+        \item
+        True MSWWs are consistent with conventionally assumed principles.
+    \end{itemize}
+    only two can hold.
+
+    Saez et al. (2012): best estimates of elasticity ranges from 0.12 to 0.40.
+    
+    
+
+\section{Bargain et al. (2014)}
+    
+    \textit{Bargain, O., Dolls, M., Neumann, D., Peichl, A., \& Siegloch, S. (2014). Comparing inequality aversion across countries when labor supply responses differ. International Tax and Public Finance, 21, 845-873.}
+
+    
+    \begin{itemize}
+        \item 
+        Analyze differences in social inequality aversion across nations controlling for labor supply responses.
+    
+        \item
+        Estimate extensive and intensive margin labor supply elasticities for 17 EU countries and the US.
+        
+        \item
+        Invert Saez optimal tax model.
+        
+        \item
+        Find utilitarian (equal weighted) preferences in Southern Europe and the US, Rawlsian (min-max) views in Nordic and some Continental European countries.
+        
+        \item
+        Find labor supply responses systematically larger at the extensive margin.
+        
+    \end{itemize}
+
+
+    \subsection*{Related literature}
+    
+    \begin{itemize}
+        \item 
+        Size of elasticities varies greatly across studies due to different empirical approaches, data selection, and time periods.
+        
+        \item
+        Extensive margin plays major role.
+        
+        \item
+        Use standard welfarist approach generalized by Saez and Stantcheva (2012).
+    
+    \end{itemize}
+    
+    \subsection*{Optimal tax model and inversion}
+    
+    Population has $I + 1$ income groups with increasing income levels $Y_i, i = 1, 2, ..., I$. Non-workers indexed with $i = 0$. Disposable income $C_i = Y_i - T_i$ where $T_i$ is effective tax. Non-workers consume and receive $C_0 = -T_0$. Optimal tax rates are
+    \begin{align}
+        \frac{T_i - T_{i-1}}{C_i - C_{i-1}}
+        =
+        \frac{1}{\zeta_i h_i} \sum_{j=i}^I h_j \left[
+            1 - g_j - \eta_j \frac{T_j - T_0}{C_j - C_0}
+        \right],
+        \quad
+        i = 1, ..., I
+    \end{align}
+
+    where $h_i$ is population proportion and $\zeta_i$ and $\eta_i$ are intensive and extensive margin elasticities,
+    \begin{align}
+        \zeta_i &= \frac{C_i - C_{i-1}}{h_i} \frac{\partial h_i}{\partial(C_i - C_{i-1})},
+        \\
+        \eta_i &= \frac{C_i - C_0}{h_i} \frac{\partial h_i}{\partial(C_i - C_0)},
+    \end{align}
+    and $g_i$ is government social welfare weight. Responses occur only between neighboring groups. Assumes no income effects on individual preferences, and gives rise to constraint
+    \begin{align}
+        \sum_{i=0}^I h_i g_i = 1.
+    \end{align}
+
+    With some simplifications, solving $g_i$'s with (1) and (4) gives
+    \begin{align}
+        g_i = \frac{1}{(p \cdot C_i)^\gamma},
+        \quad
+        i = 0, ..., I,
+    \end{align}
+    where $p$ is marginal value of public funds and $\gamma$ is social aversion to equality with $\gamma = 0$ for utilitarian preferences and $\gamma \to +\infty$ for Rawlsian minmax case.
+
+    Estimate log-linearized (5) to recover structural parameter $\gamma$.
+
+    Elasticities $\eta_i, \zeta_i$ and group sizes $h_i$ are endogenous to tax policy. Thus need to assume optimal equilibrium, i.e. social planner \textbf{optimally chooses policies} such that resulting income distribution corresponds to planner's redistributive preferences.
+
+
+    \subsection*{Empirical implementation}
+    
+    Data requirements:
+    \begin{itemize}
+        \item Effective tax $T_i = Y_i - C_i$ for $i = 0, ..., I$, where
+        \item $Y_i$ is household gross income from 2006 IPUMS CPS.
+        \item $T_i$ is simulated taxes and social transfers with EUROMOD and TAXSIM.
+        \item Aggregate to calculate $C_i$.
+    \end{itemize}
+    
+    
+    Data considerations:
+    \begin{itemize}
+        \item Exclude households with >25\% capital income
+        
+        \item Single men and women without children (couples households much more difficult)
+        
+        \item Composition of single individuals reflect much of overall redistributions across countries.
+    \end{itemize}
+    
+    
+\subsection*{Labor supply estimation}
+
+    \subsubsection*{Empirical model}
+    
+    Use structural discrete-choice model. Estimate quadratic utility function, where utility of household $k$ with labor choice $j = 1, ..., J$ is
+    \begin{align}
+        U_{kj}
+        &=
+        V_{kj}(c_{kj}, h_{kj}) + \epsilon_{kj},
+        \\
+        V_{kj}(c_{kj}, h_{kj})
+        &=
+        \alpha_{ck} c_{kj}
+        +
+        \alpha_{cc} c_{kj}^2
+        +
+        \alpha_{hk} h_{kj}
+        +
+        \alpha_{hh} h_{kj}^2
+        +
+        \alpha_{ch} c_{kj} h_{kj}
+        -
+        f_{kj},
+    \end{align}
+    
+    where $c_{kj}$ is consumption, $h_{kj}$ is hours worked, and $f_{kj}$ is fixed costs of work with $f_{k1} = 0$ (inactivity) and $f_{kj} > 0$ for $j > 1$, $\epsilon_{ij}$ is i.i.d. error terms.
+    
+    Tax-benefit models calculate disposible income $c_{kj} = d(w_k h_{kj}, m_k)$ using labor income $w_k h_{kj}$ and non-labor income $m_k$.
+
+    \subsubsection*{Labor supply elasticities}
+    \begin{itemize}
+        \item Use $J = 7$ ranging from 0 to 60 hours/week.
+        
+        \item Extensive margins responses are systematically larger than intensive margins.
+        
+        \item Responses are larger for lowest income groups.
+        
+        \item Saez elasticities are highly correlated to traditional wage elasticities calculated from a 1\% change increase in wage rates.
+        
+        \item Genuine differences in preferences across countries.
+        
+    \end{itemize}
+
+
+    \section{Bastani and Lundberg (2017)}
+    \textit{Bastani, S., \& Lundberg, J. (2017). Political preferences for redistribution in Sweden. The Journal of Economic Inequality, 15, 345-367.}
+
+    \subsection*{Introduction and related literature}
+    
+    \begin{itemize}
+        \item Use Swedish panel data.
+    
+        \item Uniform intensive margin profiles with "high" and "low" income tax elasticities.
+        
+        \item Pareto distributed income (Atkinson 2011).
+        
+        \item Use policymaker's belief about elasticities (Lockwood and Weinzierl 2016).
+        
+        \item Welfare weights negative in benchmark analysis, and revenue-maximizing post-1990.
+    \end{itemize}
+    
+
+    \subsection*{Theoretical framework}
+    
+    Agents index by multidimensional set $\Theta$. For each type $\theta \in \Theta$, let $g(\theta)$ be the marginal social welfare weight. Let $z_0(\theta)$ be the potential income of agent type $\theta$ who maximizes
+    \begin{align}
+    u(c, z; \theta) = c - \frac{z_0(\theta)}{1+1/k} \left(\frac{z}{z_0(\theta)}\right)^{1+1/k}
+    \quad s.t. 
+    \quad
+    c = (1-\tau) z + y
+    \end{align}
+    where $c$ is consumption, $z$ is earned income, $y$ is non-labor income, $\tau$ is the marginal tax rate, and $k > 0$ is the intensity disutility from work. Maximizing income is then $$z = z_0(\theta) (1-\tau)^k.$$
+        
+    % The FOC is
+    % \begin{align}
+    %     \frac{\partial}{\partial z} \left[  
+    %     (1-\tau)z + y - \frac{z_0(\theta)}{1+1/k} \left(\frac{z}{z_0(\theta)}\right)^{1+1/k}
+    %     \right]
+    %     &= (1-\tau) - \left(\frac{z}{z_0(\theta)}\right)^{1/k} = 0
+    %     \\
+    %     \implies z &= (1-\tau)^k z_0(\theta).
+    % \end{align}
+
+    
+    \subsection*{Intensive margin}
+    
+    Optimal marginal tax rate from Saez (2001) is
+    \begin{equation}
+        T'(z) = \frac{1 - \bar G(z)}{1 - \bar G(z) + \alpha(z) \epsilon(z)}
+        \label{BL:opt-tax}
+    \end{equation}
+    where
+    \begin{itemize}
+        \item 
+        $\epsilon(z)$ is the average elasticity of individuals earning $z^\theta = z$,
+        
+        \item
+        $\alpha(z) = z \frac{h(z)}{1-H(z)}$ is the Pareto parameter with PDF $h(z)$ and CDF $H(z)$,
+        
+        \item
+        $\bar G(z) = \frac{\int_{z}^\infty \bar g(s) h(s) ds}{1 - H(z)}$ is the average social weight of people earning more than $z$.
+    
+    \end{itemize}
+
+    
+    
+    Optimal marginal tax rates dereasing in $\bar G(z)$. Note higher social weight $\implies$ lower $T'(z).$ Equation \eqref{BL:opt-tax} can be inverted to solve $g(z)$:
+    \begin{align}
+        g(z) = - \frac{1}{h(z)}
+        \frac{d}{dz} \left[
+            (1-H(z)) \left(
+                1 - \frac{T'(z)}{1-T'(z)}\epsilon(z)\alpha(z)
+            \right)
+        \right].
+        \label{BL:g}
+    \end{align}
+    
+
+    If $T(z)$ is piece-wise linear then we can simplify \eqref{BL:g} to
+    \begin{align}
+        g(z)
+        = 1 - \frac{T'(z)}{1-T'(z)}\epsilon(z)
+        \bigg[ \alpha(z) - \rho(z) \bigg]
+    \end{align}
+    
+    where $\rho(z) = z\frac{\alpha'(z)}{\alpha(z)}$ is the elasticity of local Pareto parameter $\alpha(z)$.
+
+    \subsection*{Intensive and extensive margin}
+
+    Allow workers to not enter labor force. Formula for weights with both intensive and extensive margins is then
+    \begin{align}
+        g(z)
+        = 1 - \frac{T'(z)}{1-T'(z)} \epsilon(z)
+        \bigg[ \alpha(z) - \rho(z) \bigg]
+        -
+        \epsilon^P(z)
+        \left(
+            \frac{T(z) + B^0}{z - T(z)}
+        \right)
+    \end{align}
+    where
+    \begin{itemize}
+        \item $\epsilon^P(z) = \frac{d e_z}{d (z-T(z))}\frac{z-T(z)}{e_z}$ is the participation elasticity,
+        
+        \item $B^0$ is income provided to individuals with $z=0$, and
+        
+        \item $\tau(z) \equiv \frac{T(z) + B^0}{z-T(z)}$ is the participation tax rate.
+    \end{itemize}
+    
+
+    \subsection*{Empirical application}
+
+    Data requirements:
+    \begin{itemize}
+        \item Actual income distributions,
+        \item Effective marginal tax rates,
+        \item Elasticities measuring distortionary cost of taxation.
+    \end{itemize}
+
+    \subsubsection*{Income distribution data}
+    
+    LINDA database fit distribution non-parametrically with kernel density estimation.
+    
+    Data filters:
+    \begin{itemize}
+        \item Start in 1971, after Sweden switched from joint to individual taxation for married couples.
+        
+        \item Only single men and women without children used to avoid family tax model.
+        
+        \item Include self-employment income and exclude capital income and transfers e.g. pensions and unemployment benefits.
+        
+        \item Restrict age 25-59 to avoid unemployment benefits, student aid, and pensions.
+    \end{itemize}
+    
+    
+    \subsection*{Marginal tax rates 1971-2012}
+
+    Compute effective marginal rate as
+    \begin{align}
+        \tau = \frac{\tau_\ell + \tau_s + \tau_c(1-\tau_\ell)}{1 + \tau_s}
+    \end{align}
+    
+    where $\tau_\ell$ is marginal tax on labor, $\tau_c$ is weighted tax on consumption (VAT, excluding energy, CO<sub>2</sub>, alcohol, and tobacco), and $\tau_s$ is social security contributions (payroll taxes).
+    
+    Following Mirrlees, Government transfers are negative taxes. Used social assistance because of income based redistribution.
+
+    \subsubsection*{Elasticities}
+    
+    Two approaches: use in elasticities
+    1) in recent literature;
+    2) actual employed by policymakers.
+    
+    \subsubsection*{Intensive margin}
+
+    Saez et al. (2012) survey literature conludes most literature estimate elasticities ranging between 0.12 and 0.4, with 0.25 as reasonable midpoint. Chetty (2012) survey suggests 0.33 with optimization frictions.
+    
+    Literature on Sweden estimates tax elasticities ranging from 0.2 (Sørensen 2010,  Blomquist and Selin 2010), and between 0.23 and 0.41 for married men and 0.7 to 0.47 for married women (Gelber 2014). Does not deviate much from 0.12 to 0.4 in Saez et al. (2012).
+    
+    Choose basline of 0.2 with sensitivity anaylsis with 0.1 and 0.3.
+    
+    \subsubsection*{Extensive margin}
+
+    Chetty et al. (2012) extensive margin elasticity of 0.25. Selin (2014) finds 0.5 to 1. Bastani et al. (2016) finds 0.13, ranging from 0.24 in bottom quartile to 0.09 in top quartile.
+    
+    Set extensive margin elasticity to 0.2, 0.15, 0.1, 0.05, and 0 (average 0.1).
+
+    \subsubsection*{Perceived distortionary costs of taxation}
+    
+    Close to baseline.
+    
+    
+    \subsection*{Results}
+
+    \subsubsection*{Social welfare weights}
+
+    Social weights by income percentile is hump-shaped. Negative social welfare weights suggest  cutting tax rates would raise tax revenue, violating Pareto efficiency.
+
+
+\end{document}

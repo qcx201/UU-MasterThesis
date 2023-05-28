@@ -1,0 +1,167 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{amssymb, amsmath, amsthm} % math symbols
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+    ]{hyperref}
+
+\usepackage[style=authoryear]{biblatex}
+\addbibresource{sources.bib}
+
+
+\title{}
+\author{
+    Jack (Quan Cheng) Xie
+}
+\date{}
+
+% paragraph /indent spacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\pagenumbering{gobble}
+
+\begin{document}
+    
+    Jack (Quan Cheng) Xie
+    \newline
+    8 February 2023
+
+    \bigskip
+    \textbf{Research Question}
+        
+        For my master thesis project, I plan to perform an inverse-optimal tax exercise incorporating capital taxation estimated on repeated cross-sectional income survey data from Canada. Then I could analyze  the welfare implications of the estimated social welfare weights and discuss the implications of different estimation specifications on assumptions in optimal taxation theory, such as the use of extensive margin labor response and separable preferences for labor and capital income. Additionally, using repeated cross-section data ranging between 2012 and 2018, I may exploit a Canadian tax reform in 2015 to estimate tax elasticities to calibrate the social welfare weights estimation.
+
+        % The theoretical background comes from the optimal taxation model introduced in Mirrlees (1971), which incorporates intensive margin labor response to taxation. Saez (2001) reformulates the Mirrleesian model to express optimal tax policy in terms of tax elasticities. Saez and Stantcheva (2016) introduce the use of generalized social marginal welfare weights (GSMWW) to calculate optimal tax schedules that can be backed out directly. Saez and Stantcheva (2018) then employs the GSMWW methodology to optimal capital taxation, which provides the basis for my proposed methodology.
+    
+    \medskip
+    \textbf{Theoretical background}
+    
+        \textcite{saez2018simpler} provide the main theoretical basis for my proposed methodology. Assuming agents have separable preferences for capital income and labor income, let $Y_i$ denote capital income and $Z_i$ denote labor income for individual $i$. Let $H_Y(y) = P(Y_i \le y)$ and $h_Y(y) = H_Y'(y)$ denote the marginal c.d.f. and p.d.f. of $Y_i$. Assume individual $i$'s marginal social welfare weight $g_i = g(y_i, z_i)$ is characterized by their capital and labor incomes. In equation (11) of \textcite{saez2018simpler} solves the optimal non-linear marginal tax rates for capital income $Y_i = y$,
+        \begin{align}
+            T_Y'(y) = \frac{1 - \bar G_Y(y)}{1 - \bar G_Y(y) + \alpha_Y(y) e_Y(y)}
+            \quad s.t. \quad
+            \bar G_Y(y) = \frac{\int_{\{i:Y_i > y\}} g_i di}{P(Y_i > y)} = \frac{E_Y[g_Y(Y_i) \,|\, Y_i > y]}{1-H_Y(y)}
+            \label{eqn:T}
+        \end{align}
+        where $g_Y(y) = E_Z[g(Y_i, Z_i) \,|\, Y_i=y]$ is the social welfare weight for individuals with capital income $Y_i = y$ averaged over labor income $Z$, $\alpha_Y(y) = \frac{y h_Y(y)}{1-H_Y(y)}$ is the ``local Pareto parameter" and $e_Y(y) = \frac{1-T_Y'(y)}{y}\frac{\partial y }{\partial 1 -T_Y'(y)}$ is the local tax elasticity. As in equation (2) of \textcite{bastani2017political}, the capital welfare weights $g_Y(y)$ for income $Y=y$ can be inverted to
+        \begin{align}
+            g_Y(y)
+            =
+            -\frac{1}{h(y)}
+            \frac{d}{d y} (1-H_Y(y))
+            \left[
+                1 - \frac{T_Y'(y)}{T_Y'(y)-1} \alpha_Y(y) e_Y(y)
+            \right].
+            \label{eqn:g}
+        \end{align}
+        The appendix contains derivations for the inverted social welfare weights. The solutions are similar for the optimal tax rate on labor $T_Z'(z)$ and the inverted welfare weight $g_Z(z)$. As in \textcite{bastani2017political}, equation \eqref{eqn:g} can be simplified assuming a piece-wise linear tax schedule and extensive margin elasticities can also be incorporated. For joint preferences for capital and labor, the optimal linear tax (equation 19 of \cite{saez2018simpler}) and average inverted social welfare weight is
+        \begin{align}
+            \tau_Y = \frac{1 - \bar g_Y - \tau_Z \frac{z^m}{y^m}e^\tau_{Z, Y}}{1-\bar g_Y + e_Y},
+            \quad
+            \bar g_Y
+            =
+            \frac{E_Y[g_Y(Y_i) Y_i]}{E(Y_i)}
+            =
+            1 + \frac{\tau_Y e_Y + \tau_Z \frac{z^m}{y^m} e^\tau_{Z, Y}}{\tau_Y-1},
+            \label{eqn:g-joint}
+        \end{align}
+        where $y^m = E[Y_i - Y_i^R]$ (and similarly for $z^m$) is the average income base shifted between optimal income $Y_i$ and reported income $Y_i^R$ and $e^\tau_{Z, Y} = \frac{1-\tau_Y}{z^m}\frac{z^m}{1-\tau_Y}$ is the cross elasticity of labor income to capital net-of-tax factor. As \textcite{saez2018simpler} provide only the solution to the linear optimal tax problem, I could try to solve and invert the non-linear analog. Also, since I may not be able estimate income-shifting $z_m$ and $y_m$ without panel data, perhaps I could try to reformulate the joint preference estimation without income-shifting or model it somehow.
+    
+    \medskip
+    \textbf{Data and methodology}
+    
+        One promising data set I have found is the \citetitle{cis} from Statistics Canada. Unlike many countries with a flat capital gains tax, Canada has imposed an inclusion rate of 50\% for capital gains as taxable income since 2000. Thus, capital gains are effectively subject to half the progressive marginal tax rates on the individual's income tax bracket.
+
+        I have access to CIS data ranging from 2012 to 2018, which can be compiled into repeated cross-section dataset. The 2018 dataset surveys 94,336 individuals from 40,857 households. Income data is retrieved from tax records. Though responses to the survey are voluntary (the 2018 response rate was 77.4\%), observations are assigned sampling weights to adjust for non-responses.
+
+        The data required to estimate capital and labor income welfare weights in \eqref{eqn:g} are marginal tax rates $T_Y'(y), T_Z'(z)$, the joint income distribution $H_{YZ}(y, z) = P(Y_i \le y, Z_i \le z)$, and tax elasticities $e_Y(y), e_Z(z)$. The extensive margin labor participation elasticity $e_Z^P(z)$ and cross tax elasticities $e_{YZ}^\tau$ and $e_{ZY}^\tau$ are needed for extensions to \eqref{eqn:g} such as specification \eqref{eqn:g-joint}.
+        
+        Data on federal and provincial marginal tax rates can be collected from tax schedules provided by the Canadian Revenue Agency. Effective tax rates can also be obtained from tax liability and after-tax income in the CIS data. Marginal tax rates on capital returns can be approximated using the capital gains inclusion rate and the marginal or effective tax rates.
+        
+        The joint income distribution can be constructed from the survey data, which includes wage and capital income sources. Since the upper tail of the income distribution may not be well sampled, interpolation techniques such as that described in \textcite{blanchet2022generalized} may be adopted to approximate the joint income distribution.
+        
+        Tax elasticities for capital and intensive and extensive labor response may be calibrated with estimates from existing literature. Using federal tax reforms in 2016\footnote{See \url{https://www150.statcan.gc.ca/n1/daily-quotidien/181025/dq181025b-eng.htm}}, I may also be able to estimate elasticities to check the internal validity of the calibrations, including cross-elasticities required for estimating welfare weights with joint income preferences as in \eqref{eqn:g-joint}.
+
+        I also have access to Luxembourg Income Study \citetitle{lis} as an alternative data source. The CIS data from 2012 to 2018 is included in the LIS database. However, the standardization of the LIS variables has removed some details from the survey data, which is important for distinguishing income sources. Thus CIS is likely the more tenable dataset.
+
+    \bigskip
+    \textbf{References}\vspace{-1em}
+    \printbibliography[heading=none]
+
+    \newpage
+    \textbf{Appendix}
+
+    % Let $H_{YZ}(y, z) = P(Y \le y, Z \le z)$ be the joint c.d.f and $h_{YZ}(y, z) = \frac{\partial^2}{\partial y \partial z}H_{YZ}$ be the joint p.d.f. of capital income $Y$ and labor income $Z$ for individual $i$. 
+    
+    \textbf{Derivation for Equation \eqref{eqn:g}.} \textcite{saez2018simpler} defines $\bar G_Y(y)$ as the average relative welfare weight on individuals with capital income higher than $y$, which we can write as 
+    \begin{align}
+        \bar G_Y(y)
+        =
+        % \frac{1}{P(Y_i > y)} \int\limits_{\{i:Y_i > y\}} g_i di
+        % &=
+        \frac{E_Y[g_Y(Y) | Y_i > y]}{1-H_Y(y)}
+        &=
+        \frac{\int_y^\infty g_Y(y_i) h_Y(y_i) dy_i}{1-H_Y(y)}
+        =
+        \frac{-\int_\infty^y g_Y(y_i) h_Y(y_i) dy_i}{1-H_Y(y)}.
+        \label{eqn:int}
+    \end{align}
+    Rearranging the optimal tax formula in equation \eqref{eqn:T}, we have
+    \begin{align}
+        T_Y'(y)
+        &=
+        \frac{1 - \bar G_Y(y)}{1 - \bar G_Y(y) + \alpha_Y(y) e_Y(y)}
+        \\
+        1 - \bar G_Y(y)
+        &=
+        T_Y'(y) - T_Y'(y) \bar G_Y(y) + T_Y'(y) \alpha_Y(y) e_Y(y)
+        \\
+        (T_Y'(y) - 1) \bar G_Y(y)
+        &=
+        T_Y'(y) -1 + T_Y'(y) \alpha_Y(y) e_Y(y)
+        \\
+        \bar G_Y(y)
+        &= 1 - \frac{T_Y'(y)}{1-T_Y'(y)}\alpha_Y(y) e_Y(y).
+    \end{align}
+    Plugging in \eqref{eqn:int}, we get
+    \begin{align}
+        -\int_\infty^y g_Y(y_i) h_Y(y_i) dy_i
+        = 
+        (1-H_Y(y))
+        \left[
+            1 - \frac{T_Y'(y)}{1-T_Y'(y)}\alpha_Y(y) e_Y(y)
+        \right].
+    \end{align}
+    Taking the derivative with respect to $y$ and applying the first fundamental theorem of calculus, we have after a quick rearrangement that
+    \begin{align}
+        g_Y(y)
+        = 
+        -\frac{1}{h_Y(y_i)}\frac{d}{d y} (1-H_Y(y)) \left[1 - \frac{T_Y'(y)}{1-T_Y'(y)}\alpha_Y(y) e_Y(y)\right].
+    \end{align}
+
+    \textbf{Derivation for Equation \eqref{eqn:g-joint}.} Solving for $\bar g_Y$ is just simple algebra. From equation (19) in \textcite{saez2018simpler}, we have
+    \begin{align}
+        \tau_Y
+        &=
+        \frac{1 - \bar g_Y - \tau_Z \frac{z^m}{y^m}e^\tau_{Z, Y}}{1-\bar g_Y + e_Y}
+        \\
+        \tau_Y - \tau_Y \bar g_Y + \tau_Y e_Y
+        &=
+        1 - \bar g_Y - \tau_Z \frac{z^m}{y^m}e^\tau_{Z, Y}
+        \\
+        (1 - \tau_Y) \bar g_Y
+        &=
+        1 - \tau_Y - \left(\tau_Y e_Y + \tau_Z \frac{z^m}{y^m}e^\tau_{Z, Y}\right)
+        \\
+        \bar g_Y
+        &=
+        1 + \frac{\tau_Y e_Y + \tau_Z \frac{z^m}{y^m}e^\tau_{Z, Y}}{\tau_Y - 1}.
+    \end{align}
+
+\end{document}

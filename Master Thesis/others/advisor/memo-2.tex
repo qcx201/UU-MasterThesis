@@ -1,0 +1,310 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,t
+    citecolor=blue
+    ]{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage[style=authoryear]{biblatex}
+% \usepackage[longnamesfirst, authoryear]{natbib}
+% \bibliographystyle{plainnat}
+
+\addbibresource{sources.bib}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\oldL}{\L}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\oldepsilon}{\epsilon}
+\renewcommand{\epsilon}{\varepsilon}
+
+\newcommand{\?}{{\color{red}(?)}}
+\newcommand{\red}[1]{{\color{red}#1}}
+
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\newcommand{\elas}[2]{\frac{\partial #1}{ \partial #2}\frac{#2}{#1}}
+
+\title{}
+\author{
+    Jack (Quan Cheng) Xie
+}
+\date{14 March 2023}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+    \section{Elasticity of taxable income (ETI)}
+    
+    \begin{table}[!h]
+        \centering
+        \caption{Elasticity of Taxable Incomes}
+        {
+        \subcaption{Treated p99-p100, Control p89-p98}
+        \input{tables/reg-treat_2-allyears_True}
+        
+        \smallskip
+        
+        \subcaption{Treated p65-p88, control p0-p62}
+        \input{tables/reg-treat_1-allyears_True}
+        }
+        \subcaption*{\textit{Note:} Standard errors in parenthesis. * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$ .}
+        \label{tab:ETI}
+        
+    \end{table}
+
+    Table \ref{tab:ETI}
+    presents results for the ``pooled" 2SLS DiD for $t = 2012$ to $2018$
+    \begin{align}
+        \log (1 - \tau_{it})
+        &=
+        \alpha D_{it} + \sigma T_t +
+        \nu D_i +
+        \phi_C \cdot t + \phi_T \cdot t \cdot D_i +
+        \rho M_{it} + \nu_{it},
+        \\
+        \log X_{it} &= \beta D_{it} + \delta T_t + \mu D_i + \kappa_C \cdot t + \kappa_T \cdot t \cdot D_i + \theta M_{it} + \epsilon_{it},
+    \end{align}
+    where
+    \begin{itemize}
+        \item
+        $\tau_{it}$ is the statutory comprehensive tax rate and $X_{it}$ is comprehensive taxable income,
+        
+        \item
+        $D_i$ is a indicator of if individual $i$ is in the income group affected by the 2016 tax reform,
+
+        \item
+        $T_t = \mathbf{1}(t \ge 2016)$ is the post-reform indicator,
+
+        \item
+        $D_{it} = D_i \times T_t$ is the treatment indicator,
+
+        \item
+        $M_{it}$ is a vector of covariates,
+
+        \item
+        $\phi_C$ and $\kappa_C$ are time trends for control group
+
+        \item
+        $\phi_C + \phi_T$ and $\kappa_C + \kappa_T$are time trends for treated group.
+    \end{itemize}
+
+    The Wald estimates for the elasticities are then
+    \begin{align}
+        e
+        &=
+        \frac{
+            \Delta E\big[
+                \log X_{it}
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta E\big[
+                \log X_{it}
+                | M_{it}, D_i=0
+            \big]
+        }{
+            \Delta E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=1
+            \big]
+            -
+            \Delta E\big[
+                \log(1-\tau_{it})
+                | M_{it}, D_i=0
+            \big]
+        }
+        =
+        \frac{\beta}{\alpha},
+    \end{align}
+    where we have from the treatment effects in the full specifications on the last two columns of Table \ref{tab:ETI}
+    \begin{align}
+        e_\text{p99-p100}
+        =
+        \frac{-0.0730}{-0.0595}
+        =
+        1.2270,
+        \quad
+        e_\text{p65-p88}
+        =
+        \frac{0.0318}{0.0190}
+        =
+        1.6697.
+    \end{align}
+
+    The elasticity estimates for the top tax bracket (p99-p100 income earners) are quite high compared to those in literature review for Canadian elasticities, which ranged from 0.62 to 0.82 for years 1998 to 2010. Earlier estimates are even lower (0.26 to 0.476).
+
+    The elasticity for the second tax-bracket treated group p65-p88 is even higher than for the p99-p100 group, and the reduced form estimate of the treatment effect is not as statistically significant. As discussed last time, I will move this estimate to the appendix.
+    
+\subsection*{To do}
+
+    \begin{itemize}
+        \item
+        Check constant group composition assumption with time plots of covariates between treatment and control groups.
+
+        \item
+        Estimate elasticities for capital gains and wage earnings.
+        
+        \item
+        Estimate staggered regression to check common trends? However, the common trends seems not to hold. See figure \ref{fig:ctinc-trends} below plots the average log income trends similar to \textcite{miao2022earnings}.
+
+        \begin{figure}[h!]
+            \centering
+            \includegraphics[width=0.8\textwidth]{figures/ctinc-trends-norm_True.png}
+            \caption{Average log earnings in treatment and control groups. Average log earnings are normalized to be zero for all groups in 2015, the year before the reform.}
+            \label{fig:ctinc-trends}
+        \end{figure}
+        
+    \end{itemize}
+
+    \section{Kernel density estimation}
+
+    I estimate the kernel density for the comprehensive income, capital gains, and (wage) earnings distributions. Figure \ref{fig:KDE} shows the density plot for the comprehensive income with the kernel density estimates.
+    
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=\textwidth]{figures/KDE-ctinc.png}
+        % \includegraphics[width=\textwidth]{figures/KDE-capgn.png}
+        % \includegraphics[width=\textwidth]{figures/KDE-earng.png}
+        
+        \caption{Comprehensive income distribution. The blue bars are the density. The orange line is the kernel density estimate. The green dashed line is the estimated cumulative density from the kernel density estimator. The horizontal axis is in millions of nomial Canadian dollars.}
+        
+        \label{fig:KDE}
+    \end{figure} 
+
+    \subsection*{Local elasticity of Pareto parameter}
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=\textwidth]{figures/rho-ctinc.png}
+        \caption{The orange line is the kernel density estimate $K_X(x)$ and the dashed red line is the polynomial approximation $\hat h_X(x)$. The dotted black line is the approximated local elasticity of the Pareto parameter $\rho_X(x) = -(1 + x \hat h_X'(x) / \hat h_X(x))$. The horizontal axis is in millions of nomial Canadian dollars.}
+        \label{fig:rho-ctinc}
+    \end{figure}
+    
+    To approximate the Pareto parameter elasticity required for calculating the welfare weights, I use a fifth-degree polynomial regression to approximate the kernel density
+    \begin{align}
+        \log K_X(X_i)
+        = 
+        \theta_0
+        +
+        \sum_{n=1}^5 \theta_n \log(X_i)^n
+        +
+        \zeta_{i}
+    \end{align}
+    where $K_X(x)$ is the kernel density estimator for the PDF of comprehensive income $h(x)$.
+    
+    Then I parametrically approximate the kernel density and derivative with the functions
+    \begin{align}
+        \hat h_X(x)
+        &=
+        \exp
+        \left(
+        \theta_0
+        +
+        \sum_{n=1}^5 
+        \theta_n
+        \log(x)^n
+        \right),
+        \quad
+        \hat h_X'(x)
+        =
+        \left(
+        \sum_{n=1}^5
+        n \theta_n
+        \frac{\log(x)^{n-1}}{x}
+        \right)
+        \hat h_X(x).
+    \end{align}
+
+    Then the local elasticity of the Pareto parameter can be estimated
+    \begin{align}
+        \rho_X(x)
+        =
+        - \left(
+        1 + \frac{x \hat h_X'(x)}{\hat h_X(x)}
+        \right).
+    \end{align}
+
+    Figure \ref{fig:rho-ctinc} shows the estimated density function $\hat h_X(x)$ and local elasticity of Pareto parameter for comprehensive income.
+
+\subsection*{To do}
+
+    \begin{itemize}
+        \item
+        Replace top tail with Pareto distribution.
+
+        \item
+        Normalization required for the approximated density function $\hat h_X(x)$?
+    \end{itemize}
+
+
+\section{Marginal welfare weights}
+
+    The marginal social welfare weight for comprehensive taxable income is estimated below with the formula
+    \begin{align}
+        g_X(x) = 1 - \frac{T_X(x)}{1 - T_X(x)} \hat e_X(x) \hat \rho_X(x),
+    \end{align}
+    where $T_X(x)$ is the statutory tax rate at income level $x$. The results are shown in Figure \ref{fig:gmsww-ctinc} with various calibrations of constant ETIs.
+
+    The weights are highly negative at the top end of the distribution, which may be an artifact of the kernel density estimation.
+
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=\textwidth]{figures/gmsww-ctinc.png}
+        \caption{Estimated comprehensive taxable income welfare weight $g_X(x)$. Welfare weights for individual observations in each year are normalized to sum to one. observations The horizontal axis is in weighted income percentile.}
+        \label{fig:gmsww-ctinc}
+    \end{figure} 
+
+    I also compute the separated welfare weights
+    \begin{align*}
+        \tilde g_Y(y)
+        &= 1 - \frac{T_X'(0.5 y)}{1-T_X'(0.5 y)} \tilde e_{Y}(y) \rho_Y(y),
+        \quad
+        \tilde g_Z(z)
+        = 1 - \frac{T_X'(z)}{1-T_X'(z)} \tilde e_{Z}(z) \rho_Z(z),
+    \end{align*}
+    with calibrated constant elasticities $\tilde e_Y(y), \tilde e_Z(z)$ and local Pareto elasticities $\rho_Y(y), \rho_Z(z)$ calculated using the same step as for comprehensive taxable income.
+
+    The gains weights for capital gains $g_Y(y)$ are quite strange due to the highly skewed capital gains distribution.
+    
+    The welfare weights for earnings $g_Z(z)$ are similar in characteristics to the comprehensive taxable income, with the same artifacts at the top income distribution.
+        
+    \begin{figure}[h!]
+        \centering
+        {
+        \subcaption{Capital gains welfare weight $\tilde g_Y(y)$}
+        \includegraphics[width=\textwidth]{figures/gmsww-capgn.png}
+
+        \subcaption{Wage earnings welfare weight $\tilde g_Z(z)$}
+        \includegraphics[width=\textwidth]{figures/gmsww-earng.png}
+        }
+    \caption{Estimated welfare weights for capital gains $Y_i$ and wage earnings $Z_i$. Welfare weights for individual observations in each year are normalized to sum to one. The horizontal axes are in weighted income percentiles.}
+        \label{fig:gmsww-tilde}
+    \end{figure}
+
+    \subsection*{To Do}
+    \begin{itemize}
+        \item
+        Choose more deliberate calibrations of elasticities. Possibly use variable elasticities across income distributions.
+
+        \item
+        Plot evolution of welfare weights through time. 
+        
+        \item
+        Revisit theoretical argument and interpretation for the capital gains and wage earnings welfare weight measures.
+    \end{itemize}
+
+\end{document}

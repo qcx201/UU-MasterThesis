@@ -1,0 +1,50 @@
+
+
+\setcounter{figure}{0}    
+\renewcommand\thefigure{\thesection\arabic{figure}}
+\setcounter{table}{0}    
+\renewcommand\thetable{\thesection\arabic{table}}
+
+\section*{Appendix}
+\section{Income distributions}
+
+% \newgeometry{a4paper, nohead,
+%              top=1in, bottom=1in,
+%              left=0in, right=0in
+%              }
+% \begin{landscape}
+    \subsection{Capital gains and earnings Distributions}
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\linewidth]{attachments/figures/hist_kde-capgn}
+        \caption{Taxable capital gains distributions for observed years. Observations with zero capital gains are excluded in the density plots. The 50\% inclusion rate is applied. Income is in thousands of nominal Canadian dollars. Density distributions and summary statistics are sample-weighted for the full sample including zeros.}
+        \label{fig:hist_kde-capgn}
+    \end{figure}
+% \end{landscape}
+
+% \restoregeometry
+
+    % \begin{landscape}
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\linewidth]{attachments/figures/hist_kde-earng}
+        \caption{Earnings distributions for observed years. Income is in thousands of nominal Canadian dollars. Density distributions and summary statistics are sample-weighted.}
+        \label{fig:hist_kde-earng}
+    \end{figure}
+    % \end{landscape}
+
+\subsection{Local elasticities of income distributions}
+    
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\textwidth]{attachments/figures/rho-order_5-capgn}
+        \caption{Density estimates and local elasticities of taxable capital gains distributions. The polynomial density is estimated by regressing the log kernel density estimates with a fifth degree polynomial of log income. The resulting distribution weights are normalized to integrate to one.}
+        \label{fig:rho-capgn}
+    \end{figure}
+    
+    \begin{figure}[!h]
+        \centering
+        \includegraphics[width=\textwidth]{attachments/figures/rho-order_5-earng}
+        \caption{Density estimates and local elasticities of earnings distributions. The density is polynomial estimated by regressing the log kernel density estimates with a fifth degree polynomial of log income. The resulting distribution weights are normalized to integrate to one.}
+        \label{fig:rho-earng}
+    \end{figure}

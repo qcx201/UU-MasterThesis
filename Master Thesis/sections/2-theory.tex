@@ -1,0 +1,551 @@
+
+\section{Theoretical Framework}
+
+    This section details the theoretical foundations of the inverse tax exercise using a recent optimal tax model of capital and labour income from \textcite{saez2018simpler}. Notably, this model features utility directly derived from capital or wealth, which the authors motivate with several micro-founded arguments.
+    
+    In the spirit of \textcite{bastani2017political}, I then show how inverse social welfare weights can be characterized in the framework of the optimal capital and labor tax model using observed tax rates, income distributions, and elasticities of taxable income. The key assumptions are that utility is linear in consumption and preferences for capital and labor are additively separable. These simplifying assumptions imply no income effects or cross elasticities, which allow us to characterize the inverted weights with elasticities that can be tractably estimated.
+    
+    % Let $I = [0, 1]$ be the continuum of individuals in the economy. Suppose each individual $i \in I$ has utility $U_{it}$ in each period $t \in \N$. The government levies taxes $T(y_{it}, z_{it})$ based on capital gains $y_{it}$ and labor income $z_{it}$, subject to behavioural responses and revenue-neutrality to maximize the social welfare function,
+    % \begin{align}
+    %     W_t = \max_{T(y_{it}, z_{it})}
+    %     \int_{i \in I}
+    %         w_i \, U_{it} di
+    %     \quad s.t.\quad
+    %     \int_{i \in I} T(y_{it}, z_{it}) di = 0,
+    %     \label{eqn:SWF}
+    % \end{align}
+    % given social welfare weights $w_i$ for each individual $i \in I$, which reflect society's preference for redistribution.
+    
+\subsection{Model}
+
+    Let $I = [0, 1]$ be the continuum of individuals in the economy. Each individual $i \in I$ has quasi-linear utility function
+    \begin{align}
+        U_i(c_{it}, k_{it}, \ell_{it}) = c_{it} + a_i(k_{it}) - b_i(\ell_{it}),
+    \end{align}
+    where $c_{it}$ is consumption, $k_{it}$ is wealth, and$\ell_{it}$ is labor. Assume utility from wealth $a_i(\cdot)$ is increasing and concave, and disutility from labor $b_i(\cdot)$ is increasing and convex. If $a_i$ and $b_i$ are twice-differentiable, we have that
+     $a_i'(\cdot), b_i'(\cdot) \ge 0$ and $a_i''(\cdot) \le 0 
+     \le b_i''(\cdot)$.
+     
+     % Furthermore, let us assume that $a_i(\cdot), b_i(\cdot)$ are twice differentiable and that $a_i'(\cdot), b_i'(\cdot)$ are invertible.
+    
+    At period $t=0$, each individual has initial wealth $k_0 = k_{i0}$. Each individual achieves a return $R_{it}$ on capital $k_{it}$ realized at time $t$. Let $y_{it} = R_{it}k_{it}$ denote the period $t$ capital gains endowment. Each individual also generates earnings $z_{it} = N_i \ell_{it}$ based on labor choice $\ell_{it}$ and productivity $N_i$. The government imposes a tax $T_{it} = T(y_{it}, z_{it})$ based on capital and labor income. Assuming interior solutions, each individual is subject to the intertemporal budget constraint
+    \begin{align}
+        \Gamma(
+            c_{it}, k_{it+1}, \ell_{it}
+            % \,;\;
+            % k_{it}, R_{it}, N_i, T_{it}(\cdot)
+        )
+        =
+        c_{it} + k_{it+1}
+        - \bigg[
+            (1+R_{it}) k_{it} + N_i \ell_{it}
+            - T(y_{it}, z_{it})
+        \bigg]
+        = 0.
+    \end{align}
+    The Lagrangian to individual $i$'s expected utility maximization problem at period $t=0$ is then 
+    \begin{align}
+        \max_{
+            c_{it}, k_{t+1}, \ell_{it}, \lambda_{it}
+        }
+        \L_i
+        =
+        % E_0
+        \sum_{t=0}^\infty
+            \beta^t
+            \bigg[
+                U_i(c_{it}, k_{it}, \ell_{it})
+                -
+                \lambda_{it}
+                \Gamma(c_{it}, k_{it+1}, \ell_{it})
+            \bigg]
+        .
+    \end{align}
+    Since utility is linear in consumption, we have a first order condition that $\partial U_i / \partial c_{it} = \lambda_{it} = 1$. Then the other period $t$ first order conditions are
+    \begin{align}
+    \begin{split}
+        a_i'(k_{it+1})
+        &=
+        \frac{1}{\beta}\lambda_{it}
+        -
+        % E_t %\bigg[
+            \lambda_{it+1}\big[
+                1 + R_{it+1} - R_{it+1}T_Y'(R_{it+1}k_{it+1}, N_i\ell_{it+1})
+            \big]
+        % \bigg]
+        \\
+        &=
+        \delta - 
+        % E_t %\bigg[
+            R_{it+1}(1-T_Y'(\cdot))
+        % \bigg]
+        ,
+        \quad
+        \delta
+        =
+        \frac{1-\beta}{\beta},
+    \end{split}
+    \\
+    \begin{split}
+        b_i'(\ell_{it})
+        &=
+        \tilde\lambda_{it} N_i (1-T_Z'(R_{it}k_{it}, N_i\ell_{it+1}))
+        =
+        N_i (1-T_Z'(\cdot)),
+    \end{split}
+    \end{align}
+    where $T_Y'(\cdot) = \partial T(y, z)/\partial y$ and $T_Z'(\cdot) = \partial T(y, z)/\partial z$ are marginal tax rates of capital gains and labor income.
+
+    Let $K_{it+1} = k_i(R_{it+1}, T_Y'(\cdot))$ and $L_{it} = \ell_i(N_{it}, T_Z'(\cdot))$ represent the individual's solution functions satisfying the above first order conditions. Furthermore, let $Y_{it} = R_{it}K_{it}$ and $Z_{it} = N_i L_{it}$ denote the optimal optimal capital gains and earnings, and let $V_{it} = V_i(R_{it}, N_i, T(\cdot)) = U_i\big(C_{it}, K_{it}, L_{it}\big)$ be the maximal utility function for individual $i$ in period $t$.
+    
+    % Suppose $f(i)$ assigns a value (such as optimal capital or labor income) to each individual $i \in I = [0 ,1]$ in the economy. Let us represent its aggregation $\int_{i \in I} f(i) di$ by the expectation of $f(i)$ under uniformly distributed sampling of an individual $i \in I$, i.e. with probability density $h_i(i) = 1$. Then for any such map $f : I \to \R$, we have that
+    % \begin{align}
+    %     E_i[f(i)] = \int_{i \in I} f(i)h_i(i) di = \int_{i \in I} f(i) di.
+    % \end{align}
+    
+    % For each individual $i \in I$, the optimal income choices $Y_i = R_i k_i(R_{i+1}, \cdot)$ and $Z_i = N_i \ell_i(N_i, \cdot)$ are based on endowed types for returns $R_i$ and productivity $N_i$ and possibly heterogeneous preferences in $a_i(\cdot)$ and $b_i(\cdot)$. Thus for a representative agent $i\in I$ selected from uniform sampling, it is useful to represent equilibrium capital and labor income choices $Y_i$ and $Z_i$ as random variables.
+
+\subsection{Elasticity concepts}
+
+    We have from the first order conditions that $\frac{\partial a_i'(K_{it})}{\partial (1-T_Y'(\cdot))} = -R_{it+1}$ and $\frac{\partial b_i'(L_{it})}{\partial (1-T_Z'(\cdot))} = N_i$, and that
+    \begin{align}
+        \frac{\partial Y_{it}}{\partial (1-T_Y'(\cdot))}
+        &=
+        \frac{\partial Y_{it}}{\partial K_{it}}
+        \frac{\partial K_{it}}{\partial a_i'(K_{it})}
+        \frac{\partial a_i'(K_{it})}{\partial (1-T_Y'(\cdot))}
+        =
+        -\frac{R_{it+1}^2}{a_i''(K_i)},
+        \\
+        \frac{\partial Z_{it}}{\partial (1-T_Z'(\cdot))}
+        &=
+        \frac{\partial Z_i}{\partial L_i}
+        \frac{\partial L_i}{\partial b_i'(L_i)}
+        \frac{\partial b_i'(L_i)}{\partial (1-T_Z'(\cdot))}
+        =
+        \frac{N_i^2}{b_i''(L_i)}.
+    \end{align}
+    Rearranging the first order conditions also gives us
+    \begin{align}
+        % 1 - T_Y'(\cdot)
+        % &=
+        % -\frac{a'(K_{it}) - \delta}{R_{it}}
+        % \implies
+        \frac{1 - T_Y'(\cdot)}{K_{it}}
+        =
+        -\frac{a'(K_{it}) - \delta}{Y_{it}},
+        \quad
+        % \\
+        % 1 - T_Z'(\cdot)
+        % &=
+        % \frac{b'(L_{it})}{N_i}
+        % \implies
+        \frac{1 - T_Z'(\cdot)}{L_{it}}
+        =
+        \frac{b'(L_{it})}{Z_{it}}.
+    \end{align}
+    Then individual $i$'s responsiveness to taxation can be represented with elasticities
+    \begin{align}
+        e_{Y_{it}}
+        &=
+        \frac{\partial Y_{it}}{\partial (1-T_Y'(\cdot))}
+        \frac{1-T_Y'(\cdot)}{Y_{it}}
+        =
+        -\frac{(a'(K_{it}) - \delta) R_{it+1} }{a''(K_{it}) K_{it}},
+        \\
+        e_{Z_{it}}
+        &=
+        \frac{\partial Z_{it}}{\partial (1-T_Z'(\cdot))}
+        \frac{1-T_Z'(\cdot)}{Z_{it}}
+        =
+        \frac{b'(L_{it})}{b''(L_{it}) L_{it}},
+    \end{align}
+    which approximate the percentage change in incomes $Y_{it}$ and $Z_{it}$ given respective one percent increases in net-of-tax rates $1-T_Y'(\cdot)$ and $1-T_Z'(\cdot)$. Since this model assumes that  $a_i''(\cdot) \le 0 \le a_i'(\cdot)$ and $b_i'(\cdot), b_i''(\cdot) > 0$, the earnings elasticity is positive, and the capital gains elasticity is positive if $a_i'(\cdot) > \delta$ and $R_{it+1} > 0$ or if $a_i'(\cdot) < \delta$ and $R_{it+1} < 0$, and negative otherwise.
+
+    If we assume the existence of a steady state where $C_{it+1} \simeq C_{it}, K_{it+1} \simeq K_{it},$ and $L_{it+1} \simeq L_{it}$ after some period $t > t_\text{steady}$, we can fix a period in the steady state and drop the time subscripts.
+    
+    Let $H_{YZ}(y, z) = P(Y_i \le y, Z_i \le z)$ denote the joint cumulative distribution function of equilibrium capital gains and labor income with the probability density function $h_{YZ}(y, z) = \partial^2 H_{YZ}(y, z)/\partial y \partial z$. Then also let $H_Y(y) = P(Y_i \le y)$ and $H_Z(z) = P(Z_i \le z)$ denote the respective marginal cumulative distribution functions for capital and labor income, where $h_Y(y) = H_Y'(y)$ and $h_Z(z) = H_Z'(z)$ are the corresponding marginal probability density functions. I will use standard notation for expectations and conditional probabilities in the remainder of the text.
+    
+    Let us define the average elasticities of taxable income at income levels $Y_i = y$ and $Z_i = z$ as 
+    \begin{align}
+    \begin{split}
+    \label{eqn:elas}
+        e_Y(y)
+        &=
+        E_{Z|Y}\left[
+            e_{Y_i}
+            \,\big|\, Y_i = y
+        \right]
+        =
+        E_{Z|Y}\left[
+            \elas{Y_i}{1-T_Y'(\cdot)}
+            \,\bigg|\, Y_i = y
+        \right]
+        % =
+        % E_{Z|Y}\left[
+        %     \frac{\partial \log Y_i}{\partial \log (1-T_Y'(\cdot))}
+        %     \,\bigg|\, Y_i = y
+        % \right]
+        ,
+        \\
+        e_Z(z)
+        &=
+        E_{Y|Z}\left[
+            e_{Z_i}
+            \,\big|\, Z_i = z
+        \right]
+        =
+        E_{Y|Z}\left[
+            \elas{Z_i}{1-T_Z'(\cdot)}
+            \,\bigg|\, Z_i = z
+        \right]
+        % =
+        % E_{Y|Z}\left[
+        %     \frac{\partial \log Z_i}{\partial \log (1-T_Z'(\cdot))}
+        %     \,\bigg|\, Z_i = z
+        % \right]
+        .
+    \end{split}
+    \end{align}
+    These elasticities characterize the average behavioural responses at income levels $Y_i = y$ and $Z_i = z$ to the net-of-marginal-tax rates $1-T_Y'(\cdot)$ and $1-T_Z'(\cdot)$. We assume as in \textcite{saez2018simpler} that there are no income effects, thus compensated and uncompensated elasticities are the same.
+    
+    Also, as we assume separable preferences for capital and labor income, labor income taxes do not affect optimal capital income decision and vice versa. Thus the cross-tax elasticities are zero:
+    \begin{align}
+        \elas{Y_i}{1-T_Z'(\cdot)} = 0,
+        \quad
+        \elas{Z_i}{1-T_Y'(\cdot)} = 0.
+    \end{align}
+    \textcite{saez2018simpler} considered extensions of the model with joint preferences for capital and labor where the cross elasticities are non-zero. However, assuming joint preferences allows for income-shifting behavior between income types that make empirical estimation of elasticities intractable. Modeling income-shifting behaviour implies reported incomes may be different from potential incomes that maximize utility were income-shifting not possible, which are difficult to observe or estimate in data.
+ 
+
+\subsection{Optimal separable taxation}
+    
+    Now we derive the optimal taxation policy given separable taxation of capital and labor incomes. Although we will focus on the comprehensive taxation case to the Canadian tax system in the applications, I first illustrate the solution to the separable taxation case. This is so we can more clearly define the inverted marginal welfare weights based on capital and labor income, and because the separable taxation solution can be easily generalized to solve the comprehensive taxation problem.
+    
+    Suppose $T(Y_i, Z_i) = T_Y(Y_i) + T_Z(Z_i)$ is the separable equilibrium tax schedule based on capital and labor incomes. Assume the government budget is revenue neutral, which follows the constraint
+    \begin{align}
+        0
+        =
+        \int_{i\in I} T(Y_i, Z_i) di
+        % =
+        % E_i\big[
+        %     T_Y(Y_i) + T_Z(Z_i)
+        % \big]
+        =
+        E_Y[T_Y(Y_i)] + E_Z[T_Z(Z_i)]
+        .
+    \end{align}
+    Then the equilibrium tax policy $T(Y_i, Z_i)$ also maximizes static social welfare function in every period characterized by welfare weights $w_i$ as described in \eqref{eqn:SWF}. We use the concept of generalized marginal social welfare weight from \textcite{saez2016generalized} to define $g_i = w_i \partial U_i(c, k, z) / \partial c$, which represents the dollar value of welfare increase from providing an additional dollar of consumption to individual $i$.\footnote{This is a technical assumption that allows us to make use more general welfare interpretations. The assumption is required to invoke \textcite{hendren2014inequality} in interpreting the inverted weights as the opportunity cost of redistribution if we assume the tax policy is not optimizing.} Since we assume quasi-linear utility in consumption, we have that $g_i = w_i$. Let us also assume that the marginal welfare weights are normalized to one $\int_{i \in I} g_i di = 1$, and are based on incomes such that $g_i = g(Y_i, Z_i)$. Then equilibrium welfare is then given by
+    \begin{align}
+        W
+        =
+        \max_{T(\cdot)}
+        \int_{i \in I}
+        g_i
+        V_i
+        di
+        % &=
+        % E_i\bigg[
+        % g\big(
+        %     Y_i, Z_i
+        % \big)
+        % V_{i}\big(
+        %     T(Y_i, Z_i)
+        % \big)
+        % \bigg]
+        =
+        E_{YZ}\bigg[
+        g\big(
+            Y_i, Z_i
+        \big)
+        \bar V\big(T_Y(Y_i)+T_Z(Z_i)\big)
+        \bigg]
+        ,
+    \end{align}
+    where $\bar V(T(y, z)) = E_i[V_i(R_i, N_i, T(y, z)) | Y_i=y, Z_i=z]$ is the average utility of individuals with incomes $Y_i = y$ and $Z_i = z$.
+    Let us denote $g_Y(y)$ and $g_Z(z)$ as the local marginal social welfare weights for individuals with capital income $Y_i = y$ and labor income $Z_i = z$, where
+    \begin{align}
+        g_Y(y)
+        &=
+        E_{Z|Y}[g(Y_i, Z_i) | Y_i = y]
+        ,
+        \qquad
+        g_Z(z)
+        =
+        E_{Y|Z}[g(Y_i, Z_i) | Z_i = z]
+        .
+    \end{align}
+    Finally, let us denote the marginal average welfare weight of individuals with capital income $Y_i > y$ as $\bar G_Y(y)$, and the average marginal welfare weight for those with labor income $Z_i > z$ as $\bar G_Z(z)$, where
+    \begin{align}
+    \begin{split}
+        \label{eqn:barG}
+        \bar G_Y(y)
+        &=
+        \frac{E_i[g_i | Y_i > y]}{P(Y_i > y)}
+        =
+        \frac{E_Y[g_Y(Y_i) | Y_i > y]}{1 - H_Y(y)}
+        ,
+        \quad
+        \bar G_Z(z)
+        =
+        \frac{E_i[g_i | Z_i > z]}{P(Z_i > z)}
+        =
+        \frac{E_Z[g_Z(Z_i) | Z_i > z]}{1 - H_Z(z)}
+        .
+    \end{split}
+    \end{align}
+
+\subsubsection*{Optimal nonlinear marginal tax rates}
+
+    We can now derive the optimal nonlinear marginal capital income tax rate $T_Y'(\cdot)$ using the perturbation approach following \textcite{saez2018simpler}. The optimal marginal labor income tax rate $T_Z'(\cdot)$ can be derived the same way, as well as the optimal comprehensive income tax rate we will define later.
+    
+    % The perturbation argument outlined below is a heuristic derivation of the optimal tax formula, and provides more intuition on the behavioural mechanisms than the more formal mechanical design method. \textcite{saez2001using} demonstrates that this is consistent with the more rigorous mechanical design derivation used in the early seminal work on optimal tax from \textcite{mirrlees1971exploration}. See \textcite{piketty2013optimal} for details of the perturbation argument and a more streamlined mechanism design derivation.
+
+    % The Lagrangian to the government's welfare maximization problem is
+    % \begin{align}
+    %     \max_{T(\cdot)}
+    %     \L_W
+    %     &=
+    %     E_{YZ}\big[
+    %     g(Y_i, Z_i)
+    %     \bar V(T(\cdot))
+    %     -
+    %     \mu
+    %     T(\cdot)
+    %     \big]
+    %     % \\
+    %     % &=
+    %     % E_{Y}\big[
+    %     % E_{Z|Y}\big[
+    %     % g(Y_i, Z_i)
+    %     % \bar V(T(\cdot))
+    %     % -
+    %     % \mu
+    %     % T(\cdot)
+    %     % \big]
+    %     % \big]
+    %     % \\
+    %     % &=
+    %     % E_{Y}\big[
+    %     % g_Y(Y_i)
+    %     % \bar V(T(\cdot))
+    %     % -
+    %     % \mu
+    %     % T(Y_i, Z_i)
+    %     % \big]
+    %     % \big]
+    % \end{align}
+    % Then the 
+    
+        
+    Let $d\tau_Y$ be a small increase in the marginal capital tax rate $T_Y'(\cdot)$ for individuals in the income group $Y_i \in [y, y+dy]$ over a small increment $dy > 0$. The tax reform increases government revenue by $dy d\tau$ from $1-H_Y(y)$ mass of individuals with capital income above $y$. This results in a mechanical effect of
+    \begin{align}
+        dM = dy \, d\tau_Y \, [1 - H_Y(y)].
+    \end{align}
+    Since $\bar G_Y(y)$ is the average utility gain for one unit of income gain for individuals with income $Y_i > y$, the income loss from the tax increase results in a welfare cost of
+    \begin{align}
+        dW = -dy \, d\tau_Y [1-H_Y(y)] \bar G_Y(y).
+    \end{align}
+    Lastly, there is a behavioral response by individuals with income in $[y, y+d y]$. We assume no income effects for those with capital income above $y + dy$. From the definition of tax elasticity, individuals in $[y, y+d y]$ change their income by $\Delta y = -e_Y(y) \, y \, d\tau_Y / (1-T_Y'(y))$. Thus the behavioral effect is
+    \begin{align}
+        dB
+        =
+        d y \, d\tau_Y \, h(y) \, \Delta y
+        =
+        - dy \, d\tau \, e_Y(y) \, y \, h_Y(y) \frac{T_Y'(y)}{1-T_Y'(y)}.
+    \end{align}
+    The mechanical, welfare, and behavioral effects net to zero in optimality, and we have that
+    \begin{align}
+    \begin{split}
+        0
+        &=
+        dM + dW + dB
+        \\
+        &=
+        dy d\tau_Y
+        \bigg[
+            \big(1 - H_Y(y)\big)
+            -
+            \big(1 - H_Y(y)\big) \bar G_Y(y)
+            - \, e_Y(y) y h_Y(y) \frac{T_Y'(y)}{1-T_Y'(y)}
+        \bigg]
+        % \\
+        % e_Y(y) \alpha_Y(y) T_Y'(y)
+        % &=
+        % \big[1-\bar G_Y(y)\big]\big[1-T_Y'(y)\big]
+        .
+        \label{eqn:optTcond}
+    \end{split}
+    \end{align}
+    Rearranging \eqref{eqn:optTcond} above, we can write the optimal marginal capital tax as
+    \begin{align}
+        T_Y'(y)
+        &=
+        \frac{1 - \bar G_Y(y)}{1 - \bar G_Y(y) + \alpha_Y(y)e_Y(y)},
+        \quad
+        \alpha_Y(y) = \frac{yh_Y(y)}{1-H_Y(y)},
+    \end{align}
+    where $\alpha_Y(y)$ is called the local Pareto parameter of the capital income distribution, which is a constant $\alpha_Y(y) = \alpha_Y$ for all $y \in [0, \infty)$ if $Y_{it}$ is Pareto distributed with density $h_Y(y) = \alpha_Y/(y+1)^{\alpha_Y+1}$.
+    
+    The same argument just outlined can be applied to derive the optimal labor income tax, which is
+    \begin{align}
+        T_Z'(z)
+        &=
+        \frac{1 - \bar G_Z(z)}{1 - \bar G_Z(z) + \alpha_Z(z)e_Z(z)},
+        \quad
+        \alpha_Z(z) = \frac{zh_Z(z)}{1-H_Z(z)},
+    \end{align}
+    where $\alpha_Z(z)$ is called the local Pareto parameter for the labor income distribution.
+
+\subsubsection*{Inverse optimum tax welfare weights}
+
+    Now we derive a closed form expression for the capital income welfare weights $g_Y(y)$. We can also rearrange \eqref{eqn:optTcond} to write the average welfare weight for individuals with capital income $Y_i > y$ as
+    \begin{align}
+        \bar G_Y(y)
+        &=
+        1-\frac{T_Y'(y)}{1-T_Y'(y)}e(y)\alpha_Y(y).
+        \label{eqn:barG2}
+    \end{align}
+    In the spirit of \textcite{bastani2017political}, we can directly write a closed form expression for inverted marginal welfare weights $g_Y(y)$. Note from the definition of $\bar G_Y(y)$ in \eqref{eqn:barG} that
+    \begin{align}
+        \bar G_Y(y)
+        =
+        \frac{E_Y[g_Y(Y) | Y_i > y]}{1-H_Y(y)}
+        &=
+        \frac{\int_y^\infty g_Y(y_i) h_Y(y_i) dy_i}{1-H_Y(y)}
+        =
+        \frac{-\int_\infty^y g_Y(y_i) h_Y(y_i) dy_i}{1-H_Y(y)}.
+        \label{eqn:barGint}
+    \end{align}
+    Then we combine \eqref{eqn:barG2} and \eqref{eqn:barGint} to obtain
+    \begin{align}
+        -\int_\infty^y g_Y(y_i) h_Y(y_i) dy_i
+        = 
+        [1-H_Y(y)]
+        \left[
+            1 - \frac{T_Y'(y)}{1-T_Y'(y)} e_Y(y) \alpha_Y(y)
+        \right].
+    \end{align}
+    After differentiating with respect to $y$ and applying the First Fundamental Theorem of Calculus to the left-hand side, we have with a quick rearrangement that
+    \begin{align}
+        g_Y(y)
+        = 
+        -\frac{1}{h_Y(y)}
+        \frac{d}{\partial y} (1-H_Y(y))
+        \left[1 - \frac{T_Y'(y)}{1-T_Y'(y)} e_Y(y) \alpha_Y(y)\right].
+    \end{align}
+    If the tax schedule $T_Y(y)$ is piece-wise linear with constant marginal tax rates $T_Y'(y)$ within tax brackets, and if local tax elasticities $e_Y(y)$ are also constant within tax brackets, then we have by application of the chain rule that
+    \begin{align}
+        g_Y(y)
+        % &=
+        % \left(
+        %     1 - \frac{T_Y'(y)}{1-T_Y'(y)}\alpha_Y(y)e_Y(y)
+        % \right)
+        % +
+        % \frac{1-H_Y(y)}{h_Y(y)}
+        % \left(
+        %     \frac{T_Y'(y)}{1-T_Y'(y)}\alpha_Y'(y)e_Y(y)
+        % \right)
+        % \\
+        &=
+        1 -
+        \frac{T_Y'(y)}{1-T_Y'(y)}e_Y(y) \rho_Y(y),
+        \quad
+        \rho_Y(y)
+        % =
+        % 1 - \frac{y\alpha_Y'(y)}{\alpha_Y(y)}
+        =
+        -\left(1 + \frac{yh_Y'(y)}{h_Y(y)}\right),
+        \label{eqn:gY}
+    \end{align}
+    where $\rho_Y(y)$ is called the local elasticity of the capital gains distribution. With the same assumptions about labor income tax schedule, we have that the local marginal social welfare weights based on labor income is
+    \begin{align}
+        g_Z(z) = 
+        1 -
+        \frac{T_Z'(z)}{1-T_Z'(z)}e_Z(z) \rho_Z(z),
+        \quad
+        \rho_Z(z)
+        % =
+        % 1 - \frac{z\alpha_Z'(z)}{\alpha_Z(z)}
+        =
+        -\left(1 + \frac{zh_Z'(z)}{h_Z(z)}\right),
+        \label{eqn:gZ}
+    \end{align}
+    where $\rho_Z(z)$ is the local elasticity of the labor income distribution.
+
+\subsection{Optimal comprehensive taxation}
+
+    As Canada imposes taxes on combined capital gains and labor income, we also consider the case of comprehensive income taxation outlined in \textcite{saez2018simpler}. In this framework the government sets a tax schedule $T(Y_i, Z_i) = T_X(X_i)$ where $X_i = f(Y_i, Z_i)$ is a comprehensive taxable income as a function of wages and capital gains. In Canada, half of regular capital gains is included with wages as taxable income, thus we can write $X_i = \gamma Y_i + Z_i$ with inclusion rate $\gamma = 0.5$, which is constant in the period of our empirical study between 2012 and 2018. \textcite{saez2018simpler} derive the optimal comprehensive tax rates on full income $X_i = Y_i + Z_i$, which is the case with inclusion rate of $\gamma = 1$. For now I assume this optimal tax rate can be generalized to any inclusion rate $\gamma \in [0, 1]$ by replacing capital gains $Y_i$ with \textit{taxable} capital gains $\tilde Y_i = \gamma Y_i$. This result can be verified in later work. % The optimal comprehensive tax formula in \textcite{saez2018simpler} can be generalized by denoting \textit{taxable} capital gains $\tilde y_{it} = \gamma y_{it}$.
+    
+    %\footnote{Historically, the inclusion rate has been set at $\gamma = 0.667$ from 1988 to 1989 and $\gamma = 0.75$ from 1990 to 1999, and $\gamma = 0.5$ for all other years between 1985 and 2022 (see \url{https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/you-calculate-your-capital-gain-loss/inclusion-rates-previous-years.html}). The optimal inclusion rate $\gamma \in [0, 1]$ is in itself an interesting theoretical consideration to investigate in the optimal taxation framework.}
+    
+    
+    The derivation for optimal nonlinear comprehensive tax is the same as for separable capital income taxation described above. Defining $H_X(x) = P(X_i \ge x)$ and $h(x) = H'(x)$ as the density functions for taxable income, the average welfare weights for individuals with comprehensive income above $X_i > x$ is then
+    \begin{align}
+        \bar G_X(x)
+        &=
+        \frac{E_i[g_i | X_i > x]}{P(X_i > x)}
+        =
+        \frac{E_{X}[g_X(X_i) | X_i > x]}{1 - H_X(x)},
+        \quad
+        g_X(x) = E_{YZ}[g_i(Y_i, Z_i) | f(Y_i, Z_i) = x],
+    \end{align}
+    where $g_X(x)$ is the local average marginal social welfare weight for individuals with comprehensive income $X_i = f(Y_i, Z_i) = x$. Using the same argument for deriving optimal capital and labor income taxation and inverted welfare weights, we have that the optimal marginal comprehensive tax is
+    \begin{align}
+        T_X'(x)
+        &=
+        \frac{1 - \bar G_X(x)}{1 - \bar G_X(x) + \alpha_X(x)e_X(x)},
+        \quad
+        \alpha_X(x) = \frac{xh_X(x)}{1-H_X(x)},
+    \end{align}
+    where $\alpha_X(x)$ is the Pareto parameter for the comprehensive income distribution. Since the Canadian comprehensive tax schedule is indeed piece-wise linear, the inverted local welfare weight for comprehensive income is also given by
+    \begin{align}
+        g_X(x) = 
+        1 -
+        \frac{T_X'(x)}{1-T_X'(x)}e_X(x) \rho_X(x),
+        \quad
+        \rho_X(x)
+        % =
+        % 1 - \frac{x\alpha_X'(x)}{\alpha_X(x)}
+        =
+        -\left(1+\frac{xh_X'(x)}{h_X(x)}\right)
+        ,
+        \label{eqn:gX}
+    \end{align}
+    where $\rho_X(x)$ is the local elasticity of the comprehensive income distribution and $e_X(x)$ is the elasticity of comprehensive income,
+    \begin{align}
+        e_X(x)
+        &=
+        E_{X}\left[
+            \elas{X_i}{1-T_X'(X_i)}
+            \,\bigg|\, X_i = x
+        \right]
+        .
+        \label{eqn:elasX}
+    \end{align}
+
+% \subsubsection*{Social preferences for capital and labor income}
+
+    To analyze social preferences towards capital gains and labor income within a comprehensive tax system, it may be informative to examine modified marginal welfare weights given by 
+    \begin{align}
+    \begin{split}
+        \tilde g_Y(y)
+        &= 1 - \frac{T_X'(\gamma y)}{1-T_X'(\gamma y)} \tilde e_{Y}(y) \rho_Y(y),
+        \quad
+        \tilde e_{Y}(y) = E \left[\elas{\gamma Y_i}{1-T_X'(X_i)} \bigg| \gamma Y_i = y\right]
+        \\
+        \tilde g_Z(z)
+        &= 1 - \frac{T_X'(z)}{1-T_X'(z)} \tilde e_{Z}(z) \rho_Z(z),
+        \quad
+        \quad
+        \tilde e_{Z}(z) = E\left[\elas{Z_i}{1-T_X'(X_i)} \bigg| Z_i = z\right],
+    \end{split}
+    \label{eqn:tilde_g}
+    \end{align}
+    where $\tilde e_{Y}(y)$ and $\tilde e_{Z}(z)$ are the average percentage changes in taxable capital gains and earnings in response to a one percentage increase in the marginal tax rate on comprehensive income, and $\tilde g_Y(y)$ and $\tilde g_Z(z)$ are marginal welfare weights for hypothetical individuals whose comprehensive income only comprise of capital gains or labor earnings. % However, more work needs to be done to clarify the theoretical basis and interpretation of such an analysis.
+    
+    % \textcite{milligan2015taxation} tax elasticities of the top 1\% income earners in Canada and find increases in elasticities when accounting for capital gains in the income definition.
+
+    To estimate the marginal welfare weights requires (i) the local elasticity of the income distributions $\rho_X(x), \rho_Y(y)$ and $\rho_Z(z)$, (ii) marginal tax rates $T_X'(x)$, and (iii) appropriate estimates of the elasticities of taxable incomes $e_X(\cdot), \tilde e_Y(\cdot),$ and $\tilde e_Z(\cdot)$. In the next sections, I summarize the data set and methodology used to derive each component.
+
+    

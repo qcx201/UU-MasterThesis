@@ -1,0 +1,11 @@
+    * one of the first topics learned in public economics course: optimal redistributive taxation
+    * Mirrlesian model: optimize welfare function based on aggregation utility of individuals. This is the origin of the modern theory of optimal taxation.
+    * Since then the concept of welfare function has been further simplified. The current standard in generalized social marginal welfare weights Saez and Stantcheva 2016, which represent the marginal social value of a unit increase in consumption for each individual.
+    
+    * In other words, they encode value judgements on who society cares about.
+
+    * Classical examples of weights used in theory. The Utilitarian setting posits that society places the same weight on values of everyone's marginal utility, thus the welfare weights are constant for all individuals. In the Rawlsian setting, society only cares about the people who are worst off, and thus positive welfare weights are assigned to only individuals at the bottom of the characteristic distribution (e.g., the income distribution) and the weights for everyone else are zero. These normative assumptions are illustrative, and true preferences of redistribution can be anything in between and more.
+
+    * This leads to a natural question: what are the actual redistributive preferences of society within the optimal tax framework? This thesis, I try to answer this question in the setting of Canadian taxation.
+
+    * The literature surronding this question is has come to be known as the ``inverse optimal taxation.''

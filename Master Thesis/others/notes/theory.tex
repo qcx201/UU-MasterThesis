@@ -1,0 +1,217 @@
+\documentclass{article}
+\input{preamble.tex}
+
+\title{Notes on optimal taxation}
+\author{Jack (Quan Cheng) Xie}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Mirrlees (1971)}
+
+    Individuals have identical preferences and utility $u(x, y)$ for consumption $x \ge 0$ and hours work $y \in [0, 1]$.
+
+    Each individual has productivity $n$ and labor is $ny$. Distribution of skills $n \ge 0$ is given by differentiable CDF $F(n)$, with PDF $f(n) = F'(n).$
+
+    Let $z_n = n y_n$ be value of labor (income). Total income $Z$ and aggregate demand $X$ in the economy is
+    \begin{align}
+        Z = E[z_n] = \int_0^\infty z_n f(n) dn,
+        \quad
+        X = E[x_n] = \int_0^\infty x_n f(n) dn,
+        \quad s.t. \quad
+        E[n] = \int_0^\infty x_n f(n) dn < \infty.
+    \end{align}
+
+    The government imposes taxes to restrict income $z$ to $c(z)$. Then type $n$ individual solves
+    \begin{align}
+        u_n = \max_{x, y} u(x, y)
+        \quad s.t. \quad
+        x \le c(ny).
+    \end{align}
+    with optimal consumption $(x_n, y_n)$ where $u_n = u(x_n, y_n)$.
+    
+    The government chooses tax function $c$ to maximizes welfare
+    \begin{align}
+        W = E[G(u_n)] = \int_0^\infty G(u_n)f(n)dn
+        \quad s.t. \quad
+        X \le H(Z)
+    \end{align}
+    for some welfare function $G$ and production function
+    on $H$.
+
+
+    Assuming a solution exists, necessary conditions required for welfare maximization are (i) existence of shadow prices $p$, $w$ for consumption $X$ and labor $Z$, (ii) differentiability of $x_n, y_n, u_n$, (iii) heuristic approach for variations at the optimum (perturbation?), and (iv) assuming optimal labor choice $y_n$ can vary arbitrarily.
+
+    Restricting utility functions to those with preferences satisfying and 
+    \begin{align}
+        V(x, y) = - y u_y / u_x,
+        \quad
+        \partial V / \partial y \ge 0,
+        \quad
+        \forall x, y \in [0, \infty), |V(x, y)| \le \infty,
+    \end{align}
+    which means increase in labor requires greater increase in consumption to maintain the same utility.
+    
+    Notions of tagging on unobserved productivity $n$ also introduced.
+    
+\section{Saez (2001)}
+
+    \subsection*{Elasticity concepts}
+    
+    Tax payer solves
+    \begin{align}
+        z^u(1-\tau, R) = \text{arg}\max_z u(c, z)
+        \quad s.t. \quad
+        c = z(1-\tau) + R
+    \end{align}
+    given linear marginal tax rate $\tau$ and transfers $R$ where utility $u$ is increasing in consumption $c$ and decreasing in income $z$. The uncompensated elasticity tax elasticity and income elasticity is
+    \begin{align}
+        \zeta^u
+        =   
+         \frac{1-\tau}{z^u} \frac{\partial z^u}{\partial (1-\tau)},
+        \quad
+        \eta
+        =
+        (1-\tau) \frac{\partial z^u}{\partial R}.
+    \end{align}
+
+    The Hicksian earnings function comes from the solution
+    \begin{align}
+        z^c(1-\tau, u) = \text{arg}\min_{z} c - z(1-\tau)
+        \quad s.t. \quad
+        u(c. z) = u,
+    \end{align}
+    which gives us the compensated elasticity
+    \begin{align}
+        \zeta^c
+        =
+        \frac{1-\tau}{z^c} \frac{\partial z^c}{\partial (1-\tau)} \bigg|_{u=\bar u}.
+    \end{align}
+
+    The two elasticities and income effect are connected by the Slutsky equation
+    \begin{align}
+        \zeta^c = \zeta^u - \eta.
+    \end{align}
+
+    
+
+    \subsection*{Elasticity concepts}
+    
+\section{Saez and Stantcheva (2018)}
+    
+    Time is continuous, and individual $i$ has utility
+    \begin{align}
+        u(c, k, z) = c + a_i(k) - h_i(z),
+    \end{align}
+    linear in consumption $c$ and linearly separable with wealth $k$ and income $z$, where utility from wealth $a_i(k)$ is increasing and concave and disutility from earning income $h_i(z)$ is increasing and convex.
+    
+    Discounted utility from an allocation of $c_i(t), k_i(t), z_i(t)$ for $t\ge 0$ is
+    \begin{align}
+        V_i = \delta_i \cdot \int_0^\infty [c_i(t) + a_i(k_i(t)) - h_i(z_i(t))] e^{-\delta_i t} dt
+    \end{align}
+    for discount rate $\delta_i$.
+    
+    For tax schedule $T(z, rk)$ based on labor and capital incomes, the budget constraint of individual $i$ is
+    \begin{align}
+        \frac{d k_i(t)}{dt} = r k_i(t) + z_i(t) - T(z_i(t), rk_i(t)) - c_i(t).
+    \end{align}
+    
+    Let $T_L'(z, rk) \equiv \partial T(z, rk) / \partial z$ denote the marginal tax w.r.t. labor income and $T_K'(z, rk) \equiv \partial T(z, rk) / \partial rk$ denote the marginal tax w.r.t. capital income. The Hamiltonian with co-state $\lambda_i(t)$ is then
+    \begin{align}
+        H_i(c_i(t), k_i(t), z_i(t), \lambda_i(t))
+        &=
+        u(c_i(t), k_i(t), z_i(t))
+        + \lambda_i(t) \bigg[\frac{d k_i(t)}{dt}\bigg]
+        % \\
+        % &=
+        % c_i(t) + a_i(k_i(t)) - h_i(z_i(t))
+        % + \lambda_i(t)\bigg[r k_i(t) + z_i(t) - T(z_i(t), rk_i(t)) - c_i(t)\bigg]
+    \end{align}
+    
+    The first order conditions are
+    \begin{align}
+        H(c, k, z, \lambda)
+        &=
+        u(c, k, z)
+        + \lambda(t) \bigg[\frac{d k}{dt}\bigg]
+        \\
+        &=
+        c + a_i(k) - h_i(z)
+        + \lambda\bigg[r k + z - T(z, rk) - c\bigg]
+    \end{align}
+    
+    FOCs at the steady state are then $\lambda_i(t) = 1$ and
+    \begin{align}
+        h_i'(z_i)
+        &=
+        1 - T_L'(z_i, rk_i),
+        \\
+        a_i'(k_i)
+        &=
+        \delta_i - r[1 - T_K'(z_i, rk_i)],
+        \\
+        c_i
+        &=
+        r k_i + z_i - T(z_i, rk_i).
+    \end{align}
+    
+    Dirac quantum jump in consumption (?) to steady state  at $t=0$ gives
+    $$
+    V_i = [c_i + a_i(k_i) - h_i(z_i)] + \delta_i (k_i^\text{init} - k_i)
+    $$
+    where the last term is the utility cost of going from wealth $k_i^\text{init}$ to $k_i$.
+    
+    \section{Hendren (2020)}
+    
+    Let $s(y)$ be the surplus and $\chi(y)$ be the social welfare weight of individuals with income level $y$.
+
+    \begin{itemize}
+        \item Kaldor (1939) noted that if $E[s(y)] > 0$, there could be an alternative environment where winners compensate losers and everyone is better off.
+        
+        \item Hicks (1940) noted that if $E[s(y)] < 0$, then transfers can make everyone better off.
+        
+        \item Thus $E[s(y)]$ is a measure of economic efficiency, equivalent to $\chi(y)$ for all $y$.
+    \end{itemize}
+    
+    
+    However, these do not account of tax distortions. Can use weighted surplus $E[s(y) g(y)]$ to measure efficiency that accounts for distortionary costs.
+    
+    \subsection*{Willingness to pay}
+    
+    Consider an economy with unit mass of agents. Agents indexed by $\theta$ choose consumption $c$ and earnings $y$ to maximize utility $u(c, y; \theta)$ such that  $c \le y - T(y) + m$, where $T(y)$ is taxes and $m$ is non-labor income.
+    
+    Let $c(\theta; T(\cdot)), y(\theta; T(\cdot))$ be the solution functions and let $v^0(\theta; T(\cdot))$ be the status quo utility level for type $\theta$ facing tax schedule $T(\cdot)$. Let the expenditure $e(v, \theta)$ be the smallest $m$ to obtain utility $v$ for type $\theta$.
+    
+    Let $u^a(c, y; \theta)$ be the utility function for type $\theta$ in the alternative environment, which is maximized such that $c \le y - T^a(y) + m$ for alternate tax schedule $T^a(\cdot)$. Let $v^a(\theta; T^a(\cdot))$ and $e(v, \theta)$ be the alternate maximal utility and minimal expenditure functions.
+    
+    Individual $\theta$'s willingness to pay (equivalent variation) for the alternate environment is then
+    \begin{align}
+        s(\theta) = e(v^a(\theta ; T^a(\cdot)); \theta) - e(v^0(\theta ; T(\cdot)); \theta)
+    \end{align}
+    where $m = e(v^0(\theta ; T(\cdot)); \theta)$.
+    
+    Assume $s(\theta)$ does not vary with $\theta$ conditional on income $y(\theta; T(\cdot))$. Then let $s(y)$ denote the willingness to pay for the alternate environment.
+
+    \subsection*{Marginal cost of taxation (inverse-optimum   weights)}
+    
+    With a unit mass of agents, government revenue is given by $G = E[T(y(\theta ; T(\cdot)))]$. Assume differentiable in $T(\cdot)$.
+    
+    For an open neighborhood $X = (y^*-\frac{\epsilon}{2}, y^*+\frac{\epsilon}{2})$ of diameter $\epsilon > 0$ away from income $y^*$, let $\hat T$ be a tax schedule with a tax cut $\eta \ge 0$ for people with income in $X$ where
+    \begin{align}
+        \hat T(y; y^*, \epsilon, \eta)
+        =
+        \begin{cases}
+            T(y), & y \notin X \\
+            T(y) - \eta, & y \in X.
+        \end{cases}    
+    \end{align}
+        
+    For small increases in transfers starting at $\eta = 0$, envelope theorem says individuals with $y \in X$ will be willing to pay $\theta$ to have tax schedule $\hat T$ instead of $T$. But the marginal cost to the government is not $\theta$ due to behavioral response to taxation. The marginal cost to the government is
+    \begin{align}
+        g(y^*) = \lim_{\epsilon \to 0} \frac{d G / d \eta}{Pr\{y(\theta, T(\cdot)) \in X\}}.        
+    \end{align}
+    
+
+\end{document}

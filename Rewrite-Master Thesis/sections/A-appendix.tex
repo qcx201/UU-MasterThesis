@@ -1,0 +1,144 @@
+
+
+\section{Derivations of Main Formulas}
+    
+\subsection{Derivation of optimal tax formula}\label{proof:Tx}
+
+    We derive the optimal nonlinear marginal income tax rate in equation \eqref{eqn:Tx} using the heuristic perturbation approach following \textcite{saez2018simpler}. \textcite{saez2001using} demonstrates that this method is consistent with the more rigorous mechanical design derivation used in the early seminal work on optimal tax from \textcite{mirrlees1971exploration}. See \textcite{piketty2013optimal} for details of the perturbation argument and a more streamlined mechanism design derivation in their appendix.
+    
+        
+    Let $d\tau_X$ be a small increase in the marginal capital tax rate $T_X'(\cdot)$ for individuals with income $x_i \in [x, x+dx]$ in a range over a small increment $dx > 0$. The tax reform increases government revenue by $dx d\tau$ for $1-H_X(x)$ mass of individuals with capital income above $x$. This results in a mechanical effect of
+    \begin{align}
+        dM = dx \, d\tau_X \, [1 - H_X(x)].
+    \end{align}
+    Since $\bar G_X(x)$ is the average utility gain for one unit of income gain for individuals with income $x_i > x$, the income loss from the tax increase results in a welfare cost of
+    \begin{align}
+        dW = -dx \, d\tau_X [1-H_X(x)] \bar G_X(x).
+    \end{align}
+    Lastly, there is a behavioral response by individuals with income in $[x, x+dx]$. We assume no income effects for those with capital income above $y + dx$. From the definition of tax elasticity, individuals in $[x, x+dx]$ change their income by $\Delta y = -e_X(x) \, y \, d\tau_X / (1-T_X'(x))$. Thus the behavioral effect is
+    \begin{align}
+        dB
+        =
+        dx \, d\tau_X \, h(x) \, \Delta x
+        =
+        - dx \, d\tau \, e_X(x) \, x \, h_X(x) \frac{T_X'(x)}{1-T_X'(x)}.
+    \end{align}
+    The mechanical, welfare, and behavioral effects net to zero in optimality, and we have that
+    \begin{align}
+    \begin{split}
+        0
+        &=
+        dM + dW + dB
+        \\
+        &=
+        dx d\tau_X
+        \bigg[
+            \big(1 - H_X(x)\big)
+            -
+            \big(1 - H_X(x)\big) \bar G_X(x)
+            - \, e_X(x) x h_X(x) \frac{T_X'(x)}{1-T_X'(x)}
+        \bigg]
+        % \\
+        % e_X(x) \alpha_X(x) T_X'(x)
+        % &=
+        % \big[1-\bar G_X(x)\big]\big[1-T_X'(x)\big]
+        .
+        \label{eqn:optTcond}
+    \end{split}
+    \end{align}
+    Rearranging \eqref{eqn:optTcond} above, write the optimal marginal capital tax as
+    \begin{align}
+        T_X'(x)
+        &=
+        \frac{1 - \bar G_X(x)}{1 - \bar G_X(x) + \alpha_X(x)e_X(x)},
+    \end{align}
+    where $\alpha_X(x) = x h_X(x) / (1-H_X(x))$ is the local Pareto parameter.
+    
+    % The same argument just outlined can be applied to derive the optimal labour income tax, which is
+    % \begin{align}
+    %     T_Z'(z)
+    %     &=
+    %     \frac{1 - \bar G_Z(z)}{1 - \bar G_Z(z) + \alpha_Z(z)e_Z(z)},
+    %     \quad
+    %     \alpha_Z(z) = \frac{zh_Z(z)}{1-H_Z(z)},
+    % \end{align}
+    % where $\alpha_Z(z)$ is called the local Pareto parameter for the labor income distribution.
+
+\subsection{Derivation of inverted marginal welfare weight formula}\label{proof:gX}
+
+    Following \textcite{bastani2017political}, we invert the optimal tax formula to solve for the average marginal welfare weight at income level $x$. Rewrite the optimal tax formula \eqref{eqn:Tx} to isolate $\bar G_X(x)$, we have
+    \begin{align}
+        \bar G_X(x)
+        &=
+        1-\frac{T_X'(x)}{1-T_X'(x)}e_X(x)\alpha_X(x).
+        \label{eqn:barG2}
+    \end{align}
+    From definition \eqref{eqn:G}, we can also rewrite $\bar G_X(x)$ in terms of $g_X(x) = E[g_i | x_i = x]$, so that
+    \begin{align}
+        \bar G_X(x)
+        &=
+        \frac{
+            \int_{\{i \in I : x_i \ge x\}} g_i di
+            }{
+            P(x_i \ge x)
+        }
+        =
+        \frac{
+            E_i[g_i | x_i \ge x]
+            }{
+            1-H_X(x)
+        }
+        =
+        \frac{E_X[g_X(x) | x_i \ge x]}{1-H_X(x)}
+        \notag\\
+        &=
+        \frac{\int_y^\infty g_X(x_i) h_X(x_i) dx_i}{1-H_X(x)}
+        =
+        \frac{-\int_\infty^y g_X(x_i) h_X(x_i) dx_i}{1-H_X(x)},
+        \label{eqn:barGint}
+    \end{align}
+    where $E_i$ denotes the expectation operator with uniform density over $I = [0, 1]$ and $E_X$ denotes the expectation operator with density $h_X(x)$ over the taxable income support.
+    
+    Then we combine \eqref{eqn:barG2} and \eqref{eqn:barGint} to obtain
+    \begin{align}
+        -\int_\infty^y g_X(x_i) h_X(x_i) dx_i
+        = 
+        [1-H_X(x)]
+        \left[
+            1 - \frac{T_X'(x)}{1-T_X'(x)} e_X(x) \alpha_X(x)
+        \right],
+    \end{align}
+    After differentiating with respect to $y$ and applying the First Fundamental Theorem of Calculus to the left-hand side, we have with a quick rearrangement that
+    \begin{align}
+        g_X(x)
+        = 
+        -\frac{1}{h_X(x)}
+        \frac{d}{\partial y} (1-H_X(x))
+        \left[1 - \frac{T_X'(x)}{1-T_X'(x)} e_X(x) \alpha_X(x)\right].
+    \end{align}
+    If the tax schedule $T_X(x)$ is piece-wise linear with constant marginal tax rates $T_X'(x)$ within tax brackets, and if local tax elasticities $e_X(x)$ are also constant within tax brackets, for income $x$ in the interior of a tax bracket,  we have by the application of the chain rule that
+    \begin{align}
+        g_X(x)
+        &=
+        \left(
+            1 - \frac{T_X'(x)}{1-T_X'(x)}\alpha_X(x)e_X(x)
+        \right)
+        +
+        \frac{1-H_X(x)}{h_X(x)}
+        \left(
+            \frac{T_X'(x)}{1-T_X'(x)}\alpha_X'(x)e_X(x)
+        \right)
+        \\
+        &=
+        1 -
+        \frac{T_X'(x)}{1-T_X'(x)}e_X(x) \rho_X(x),
+    \end{align}
+    where
+    \begin{align}
+        \rho_X(x) 
+        =
+        \alpha_X(x) - \frac{x\alpha_X'(x)}{\alpha_X(x)}
+        =
+        - \left(1 + \frac{yh_X'(x)}{h_X(x)}\right)
+    \end{align}
+    is the local elasticity of the taxable income distribution.

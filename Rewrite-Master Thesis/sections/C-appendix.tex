@@ -1,0 +1,301 @@
+
+\clearpage
+\section{Elasticity of Taxable Income}
+
+    \subsection{Characteristics of treatment groups}
+    
+    \begin{table}[H]
+        \centering
+
+        \caption{Summary of Reform Comprehensive Income Tax Brackets.}
+        
+        {\subcaption{Second tax bracket (Group 1 treatment)}
+        \input{attachments/tables/taxgp2}
+    
+        \vspace{0.2cm}
+        \subcaption{Fifth tax bracket (Group 2 treatment)}
+        \input{attachments/tables/taxgp5}}
+        
+        \vspace{.2cm}
+        \parbox{15cm}{
+          \small
+          \textit{Notes:} This table summarizes the comprehensive incomes at the boundaries of the tax brackets affected by the reform in from 2012-2019. Group 1 is the middle income treatment group with taxable incomes between \$45,282 and \$90,563 in 2016, and Group 2 is the top income treatment group with greater than \$200,000 in taxable income. The fifth tax bracket was introduced in 2016.
+          }
+        \label{tab:taxgps}
+    \end{table}
+
+    \newpage
+    
+    % \subsection{2SLS-DiD regression tables}
+    
+    % \begin{table}[!h]
+    %     \centering
+    %     \caption{2SLS-DiD Structural Equation Regressions}
+    %     {
+    %     \subcaption{Group 1 (Treatd \treati{}, Control \coni{})}
+    %     \input{attachments/tables/reg-DiD-structural-gp1}
+    %     \label{tab:reg-DiD-structural-gp1}
+    %     }
+    %     \vspace{0.25cm}
+    %     {
+    %     \subcaption{Group 2 (Treatd \treatii{}, Control \conii{})}
+    %     \input{attachments/tables/reg-DiD-structural-gp2}
+    %     \label{tab:reg-DiD-structural-gp2}
+    %     }
+        
+    %     \vspace{0.2cm}
+    %     \parbox{16cm}{
+    %       \small
+    %       \textit{Notes:} This table presents the structural comprehensive income ETI estimates from the 2SLS-DiD specification in \eqref{eqn:DiD} using years 2015 and 2016. Regressions in the even columns include controls for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. Standard errors are reported with parentheses. Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+    %       }
+    %     \label{tab:reg-DiD-structural}
+    % \end{table}
+    
+    % \begin{landscape}
+    %     \begin{table}[p]
+    %         \centering
+    %         \caption{2SLS-DiD First Stage and Reduced Form Regressions}
+    %         {
+    %         \subcaption{Group 1 (Treatd \treati{}, Control \coni{})}
+    %         \input{attachments/tables/reg-DiD-reduced-gp1}
+    %         \label{tab:reg-DiD-reduced-gp1}
+    %         }
+    %         \vspace{0.2cm}
+    %         {
+    %         \subcaption{Group 2 (Treatd \treatii{}, Control \conii{})}
+    %         \input{attachments/tables/reg-DiD-reduced-gp2}
+    %         \label{tab:reg-DiD-reduced-gp2}
+    %         }
+    %         \vspace{0.2cm}
+    %         \parbox[c]{20cm}{\small
+    %           \textit{Notes:} This table presents the first stage estimates in  columns 1 and 2 and the reduced form estimates in columns 3 to 8 of the 2SLS-DiD regression equation \eqref{eqn:DiD} using years 2015 to 2016. Regressions in the even columns include controls for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. Standard errors are reported with parentheses.
+    %           Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+    %           }
+    %         \label{tab:reg-DiD-reduced}
+    %     \end{table}
+    % \end{landscape}
+
+    \subsection{Pooled DiD regression tables}
+    
+    \begin{table}[!h]
+        \centering
+        \caption{Pooled DiD Structural Equation Regressions}
+        {
+        \subcaption{Group 1 (Treatd \treati{}, Control \coni{})}
+        \resizebox{\textwidth}{!}{
+            \input{attachments/tables/reg-pooled-structural-gp1}
+        }
+        \label{tab:reg-pooled-structural-gp1}
+        }
+        \vspace{0.25cm}
+        {
+        \subcaption{Group 2 (Treatd \treatii{}, Control \conii{})}
+        \resizebox{\textwidth}{!}{
+            \input{attachments/tables/reg-pooled-structural-gp2}
+        }
+        \label{tab:reg-pooled-structural-gp2}
+        }
+        \vspace{0.2cm}
+        \parbox[c]{16cm}{\small
+          \textit{Notes:} This table presents the structural estimates from the pooled DiD specification in \eqref{eqn:DiD-pooled} using the full years from 2012 to 2019. Regressions in the even columns include Controls for for  province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. Standard errors are reported with parentheses.
+          
+          Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+          }
+        \label{tab:reg-pooled-structural}
+    \end{table}
+
+    \newgeometry{a4paper, 
+left=0in, right=0in,
+bottom=1in, top=1in,
+nohead}
+    \begin{landscape}
+        \begin{table}[p]
+            \centering
+            \caption{Pooled DiD First Stage and Reduced Form Regressions}
+            {
+            \subcaption{Group 1 (Treatd \treati{}, Control \coni{})}
+            \resizebox{0.85\textwidth}{!}{\input{attachments/tables/reg-pooled-reduced-gp1}}
+            \label{tab:reg-pooled-reduced-gp1}
+            }
+            \vspace{0.2cm}
+            {
+            \subcaption{Group 2 (Treatd \treatii{}, Control \conii{})}
+            \resizebox{0.85\textwidth}{!}{\input{attachments/tables/reg-pooled-reduced-gp2}
+            }
+            \label{tab:reg-pooled-reduced-gp2}
+            }
+            
+            \vspace{0.2cm}
+            \parbox[c]{20cm}{\small
+              \textit{Notes:} This table presents the first stage estimates in columns 1 and 2 and the reduced form estimates in columns 3 to 8 of the pooled DiD regression equation \eqref{eqn:DiD-pooled} using the full years from 2012 to 2019. Regressions in the even columns include controls for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. Standard errors are reported with parentheses.
+              Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+              }
+            \label{tab:reg-pooled-reduced}
+        \end{table}
+    \end{landscape}
+    
+    \restoregeometry
+
+    
+    \begin{landscape}
+    
+    \subsection{Staggered DiD regression tables}
+    
+    \begin{table}[H]
+        \centering
+        \caption{Staggered DiD First stage and Reduced Form Regressions \\ Group 1 (Treatd \treati{}, Control \coni{})}
+        \input{attachments/tables/reg-stag-reduced-gp1}
+        
+        \vspace{0.2cm}
+        \parbox{20cm}{\small
+            \textit{Notes:}
+            This table presents the first stage estimates in columns 1 and 2 and the reduced form estimates in columns 3 to 8 according to equation \eqref{eqn:DiD-stag} for treatment Group 1. Regressions in the even columns include Controls for for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. All covariates are also interacted with year indicators. Standard errors are reported with parentheses.
+            Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+        }
+        \label{tab:reg-stag-reduced-gp1}
+    \end{table}
+    \end{landscape}
+    
+    \begin{landscape}
+        \begin{table}[p]
+            \centering
+            \caption{Staggered DiD First stage and Reduced Form Regressions
+            \\
+            Group 2 (Treated \treatii{}, Control \conii{})}
+            \input{attachments/tables/reg-stag-reduced-gp2}
+            
+            \vspace{0.2cm}
+            \parbox{20cm}{\small
+            
+                \textit{Notes:}
+                This table presents the first stage estimates in columns 1 and 2 and the reduced form estimates in columns 3 to 8 according to equation \eqref{eqn:DiD-stag} for treatment Group 2. Regressions in the even columns include Controls for for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. All covariates are also interacted with year indicators. Standard errors are reported with parentheses.
+                Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+            }
+            \label{tab:reg-stag-reduced-gp2}
+        \end{table}
+    \end{landscape}
+    
+    % \begin{table}[p]
+    %     \centering
+    %     \caption{2SLS-DiD first stage and the reduced form estimates}
+        
+    %     {\subcaption{Treatd \treati{}, Control \coni{}}
+    %     \input{attachments/tables/reg-DiD-ctinc-treat_1}
+    %     \vspace{0.25cm}
+    %     \subcaption{Treatd \treatii{}, Control \conii{}}
+    %     \input{attachments/tables/reg-DiD-ctinc-treat_2}}
+        
+    %     \vspace{0.2cm}
+    %     \parbox{15cm}{
+    %         \centering
+    %         Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+    %         }
+            
+    %     \label{tab:reg-DiD}
+    % \end{table}
+
+    % \begin{table}[H]
+    %     \centering
+    %     \caption{Pooled regression first stage and the reduced form estimates}
+    %     {\subfloat[Treatd \treati{}, Control \coni{}]{\input{attachments/tables/reg-pooled-ctinc-treat_1}}
+    %     \\
+    %     \vspace{0.25cm}
+    %     \subfloat[Treatd \treatii, Control \conii]{\input{attachments/tables/reg-pooled-ctinc-treat_2}}}
+    %     \label{tab:reg-pooled}
+
+    %     \vspace{0.2cm}
+    %     \parbox{15cm}{
+    %         \centering
+    %         Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+    %         }
+    % \end{table}
+    
+
+% \subsection{Elasticities of different income types}
+
+%     \begin{table}[H]
+%         \centering
+%         \caption{2SLS-DiD Elasticity of Taxable Income Estimates}
+        
+%         \makebox[\textwidth]{\input{attachments/tables/reg-DiD-ETI}}
+        
+%         \vspace{0.2cm}
+%         \parbox{16cm}{\small
+%           \textit{Notes:} This table presents the structural ETI estimates from the 2SLS-DiD specification in \eqref{eqn:DiD} for different income types from 2015 to 2016. Regressions in columns 2 and 4 include Controls for for  province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. Standard errors are reported with parentheses. The numbers of observation is reported under the standard errors.
+%           Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.}
+%         \label{tab:reg-ETI-DiD}
+%     \end{table}
+    
+%     \begin{table}[H]
+        
+        
+%         \caption{Pooled 2SLS-DiD Elasticity of Taxable Income Estimates}
+%         \centering
+%         \input{attachments/tables/reg-pooled-ETI}
+
+%         \vspace{0.2cm}
+%         \parbox{15cm}{
+%           \small
+%           \textit{Notes:} This table presents the structural ETI estimates from the pooled 2SLS-DiD specification in \eqref{eqn:DiD-pooled} for different income types from 2012 to 2019. Regressions in columns 2 and 4 include Controls for province, age group, gender, highest education level, immigrant status, and years since immigrated to Canada. Standard errors are reported with parentheses. The numbers of observation is reported under the standard errors. Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+%         }
+        
+%         \label{tab:reg-ETI-pooled}
+        
+%     \end{table}
+
+% \newpage
+% \subsection{Event study estimates for capital gains and earnings}
+
+%     \begin{table}[h!]
+%         \centering
+%         \caption{Event study estimates for capital gains}
+%         {
+%             {
+%             \subcaption{Treatd \treati, Control \coni}
+%             \input{attachments/tables/reg-stag-capgn-treat_1}
+%             \label{tab:reg-stag-capgn-treat_1}
+%             }
+%             \vspace{0.25cm}
+%             {
+%             \subcaption{Treatd \treatii, Control \conii}
+%             \input{attachments/tables/reg-stag-capgn-treat_2}
+%             \label{tab:reg-stag-capgn-treat_2}
+%             }
+%         }
+        
+%         \vspace{0.2cm}
+%         \parbox{12cm}{\small
+        
+%             \textit{Notes:} Columns 1 and 2 present the effects on the log net-of-tax rate with 2015 as the base year. Columns 3 and 4 show the reduced form estimates for treatment-year interactions on log capital gains.
+            
+%             Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+%         }
+%         \label{tab:reg-stag-capgn}
+%     \end{table}
+
+%     \begin{table}[h!]
+%         \centering
+%         \caption{Event study estimates for capital gains}
+%         {
+%             {
+%             \subcaption{Treatd \treati, Control \coni}
+%             \input{attachments/tables/reg-stag-earng-treat_1}
+%             \label{tab:reg-stag-earng-treat_1}
+%             }
+%             \vspace{0.25cm}
+%             {
+%             \subcaption{Treatd \treatii, Control \conii}
+%             \input{attachments/tables/reg-stag-earng-treat_2}
+%             \label{tab:reg-stag-earng-treat_2}
+%             }
+%         }
+        
+%         \vspace{0.2cm}
+%         \parbox{12cm}{\small
+        
+%             \textit{Notes:} Columns 1 and 2 present the effects on the log net-of-tax rate with 2015 as the base year. Columns 3 and 4 show the reduced form estimates for treatment-year interactions on log earnings.
+            
+%             Significance levels: * $p < 0.1$, ** $p < 0.05$, *** $p < 0.01$.
+%         }
+%         \label{tab:reg-stag-earng}
+%     \end{table}

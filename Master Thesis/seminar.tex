@@ -1,0 +1,934 @@
+\documentclass{beamer}[12pt]
+
+\usepackage{amssymb, amsmath, mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{accents}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=blue,      
+    urlcolor=blue,
+    citecolor=blue
+    }
+\usepackage{booktabs}
+\usepackage[style=authoryear, maxcitenames=2, uniquelist=false]{biblatex}
+\addbibresource{sources.bib}
+% \usepackage{tikz}
+% \usetikzlibrary{calc}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{appendixnumberbeamer}
+
+% \usepackage{bm}
+
+
+\newcommand{\treati}[0]{p58-p86}
+\newcommand{\coni}[0]{p27-p55}
+\newcommand{\treatii}[0]{p99-p100}
+\newcommand{\conii}[0]{p95-p98}
+
+% highlight text
+% https://tex.stackexchange.com/questions/118410/highlight-terms-in-equation-mode
+\newcommand{\highlight}[1]{%
+  \colorbox{yellow!50}{$\displaystyle#1$}}
+
+% color theme
+% \usecolortheme{beaver}
+
+% no navigation bar
+\beamertemplatenavigationsymbolsempty
+
+% math font
+\usefonttheme[onlymath]{serif}
+\newcommand{\oldepsilon}{\epsilon}
+\renewcommand{\epsilon}{\varepsilon}
+
+% page numbering
+\setbeamertemplate{footline}[frame number]
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% overlays
+% https://www.overleaf.com/learn/latex/Beamer_Presentations%3A_A_Tutorial_for_Beginners_(Part_4)%E2%80%94Overlay_Specifications
+
+% section titles
+\setbeamertemplate{section in toc}[]
+
+\AtBeginSection[] 
+{
+    \begin{frame}[plain, noframenumbering]
+        \frametitle{Table of Contents}
+        \tableofcontents[currentsection]
+    \end{frame}
+}
+
+% final slides
+\AtEndDocument{
+}
+
+
+\title[Implied Redistributive Preferences in Canada]{Implied Redistributive Preferences in Canada}
+
+\subtitle{Final Thesis Seminar}
+
+\author[Jack Xie]{
+    Jack (Quan Cheng) Xie
+    }
+
+\institute[Uppsala University]{
+    Master Program in Economics \\
+    Uppsala University
+}
+
+\date{May 15, 2023}
+
+\begin{document}
+
+\begin{frame}[plain, noframenumbering]
+    \titlepage
+\end{frame}
+
+% \setbeamercovered{invisible}
+\setbeamercovered{transparent}
+    
+    \begin{frame}{Introduction}
+    
+        Optimal tax theory: set taxes $T$ to \textbf{maximize social welfare} based weighted aggregate utility $u_i$ for individuals $i = 1,..., N$,
+        \begin{align*}
+            \max_{T} W &= \sum_{i=1}^N w_i u_i \quad s.t. \quad \text{b.c.}
+        \end{align*}
+        Normative assumptions about \textbf{welfare weights $w_i$}:
+        \begin{itemize}
+            \item 
+            Utilitarian: $w_i = 1$ for everyone $i = 1,..., N$.
+            \item 
+            Rawlsian (max-min): $w_1 = 1$ for worst-off individual, $w_j = 0$ for everyone else $j > 1$.
+        \end{itemize}
+        
+        \pause
+        Positive perspective: what are society's \textbf{actual preferences} on redistribution and inequality?
+    
+        \pause
+        \textbf{``Inverse'' optimal tax} approach: assuming governments set taxes optimally, social welfare weights $w_i$ can be imputed.
+        
+    \end{frame}
+    
+    \begin{frame}{Thesis Plan}
+    
+        \textbf{Overview:}
+        \begin{itemize}
+            \item 
+            Perform \textbf{inverse optimal tax} exercise for Canadian federal \textbf{comprehensive income tax} system from 2012 to 2019.
+    
+            \item
+            Estimate \textbf{elasticities} of taxable income required for calibration.
+    
+            \item 
+            Analyze differences in \textbf{capital} and \textbf{labor} income redistributive preferences.
+    
+        \end{itemize}
+        
+    \end{frame}
+    
+\section{Theoretical Framework}
+
+    \begin{frame}{Social Welfare Problem}
+    
+        Government chooses tax policy $T(Y_i, Z_i)$ on capital gains $Y_i$ and earnings from labor $Z_i$ to maximize welfare
+        \begin{align}
+            \max_{T(Y_i, Z_i)}
+            \int_{i \in I}
+            w_i
+            U_i(C_i, K_i, Z_i)
+            \,di
+            \quad s.t. \quad
+            \int_{i \in I}
+            T(Y_i, Z_i)
+            di
+            =
+            0.
+        \end{align}
+        where $w_i$ is social welfare weight, and $C_i$ is consumption for individual $i \in I$.
+        \begin{itemize}
+            \onslide<2->{
+            \item
+            Assume utility is linear in consumption,
+            define ``marginal'' social welfare weight as $\boldsymbol{g_i} = w_i \partial U_i / \partial c = \boldsymbol{w_i}$ from \textcite{saez2016generalized}
+            }
+            \onslide<2>{
+            \item
+            Assume welfare weights are assigned based on income $g_i = g(Y_i, Z_i)$.
+            }
+        \end{itemize}
+        
+    \end{frame}
+    
+    \newcommand{\bb}[1]{\boldsymbol{\color{blue}#1}}
+    
+    \begin{frame}{Inverted Welfare Weights}
+        
+        Comprehensive taxation: $T(Y_i, Z_i) = T_X(X_i)$ where $X_i = Y_i + Z_i$.
+        
+        Inverted local welfare weight for income level $X_i = x$ is
+        \begin{align}
+            g_X(x)
+            &=
+            1 -
+            \alt<2>{\frac{\bb{T_X'(x)}}{1-\bb{T_X'(x)}}}{\frac{T_X'(x)}{1-T_X'(x)}}
+            \alt<4>{\bb{e_X(x)}}{e_X(x)}
+            \alt<3>{\bb{\rho_X(x)}}{\rho_X(x)}
+            \alt<5->{.}{,}
+        \end{align}
+        \only<1>{if tax schedule is piece-wise linear.
+        
+        Result follows from optimal tax formula in \textcite{saez2018simpler} and inversion method in \textcite{bastani2017political}.
+        
+        }
+        \only<2-4>{where }\only<2>{$\bb{T_X'(x)}$ is \textbf{optimal marginal tax rate} for income level $X_i = x$,
+        }
+        \only<3>{
+        \[
+            \bb{\rho_X(x)} = -\left(1 + \frac{x h_X'(x)}{h_X(x)} \right)
+        \]
+        is the \textbf{local elasticity of comprehensive income distribution} with density function $h_X(x) = P(X_i = x)$,
+        }
+        \only<4>{
+        \[
+            \bb{e_X(x)}
+            =
+            E\bigg[
+                \frac{\partial X_i}{\partial (1 - T_X'(X_i))}
+                \frac{1 - T_X'(X_i)}{X_i}
+                \,\bigg|\,
+                X_i = x
+            \bigg]
+        \]
+        is the average \textbf{elasticity of taxable income} (ETI) for individuals with income level $X_i = x$. % Percentage change in income in response to one percentage change in net of tax rate $1-T_X(x)$.
+        }
+        \only<5>{
+        
+            Similarly, inverted weights for \textbf{separable taxation} where $T(Y_i, Z_i) = T_Y(Y_i) + T_Z(Z_i)$ is
+            \begin{align}
+                g_Y(y)
+                &=
+                1 - \frac{T_Y'(y)}{1-T_Y'(y)}e_Y(y)\rho_Y(y),
+                \\
+                g_Z(z)
+                &=
+                1 - \frac{T_Z'(z)}{1-T_Z'(z)}e_Z(z)\rho_Z(z),
+            \end{align}
+            where components are similarly defined as for comprehensive taxation.
+        }
+        \only<6>{
+        
+            Can compare differences in redistributive preferences between capital and labor with \textbf{``modified''} inverted weights
+            \begin{align}
+                \tilde g_Y(y)
+                &=
+                1 - \frac{\boldsymbol{T_X'(y)}}{1-\boldsymbol{T_X'(y)}} \boldsymbol{\tilde e_Y(y)}\rho_Y(y),
+                \\
+                \tilde g_Z(z)
+                &=
+                1 - \frac{\boldsymbol{T_X'(z)}}{1-\boldsymbol{T_X'(z)}} \boldsymbol{\tilde e_Z(z)}\rho_Z(z).
+            \end{align}
+    
+            where $\tilde e_Y(y)$ and $\tilde e_Z(z)$ are capital and earnings elasticities to comprehensive (net-of-)tax rate $1 - T_X'(\cdot)$.
+        }
+    \end{frame}
+    
+    \begin{frame}{Components of Inverse Optimal Tax}
+    
+        Three ingredients required to impute inverted weights,
+        \[  g_X(x)
+            =
+            1 - \frac{T_X'(x)}{1-T_X'(x)}e_X(x)\rho_X(x).
+        \]
+        \begin{enumerate}
+            \item
+            \textbf{Income distribution:} estimate $\rho_X(x) = -\left(1+\frac{x h_X'(x)}{h_X(x)}\right)$.
+    
+            \item
+            Observed \textbf{marginal tax rates:} $T_X'(x)$.
+    
+            \item
+            Estimates of \textbf{elasticity of taxable income:} $e_X(x)$.
+            % \begin{align*}
+            %     e_X(x)
+                % &=
+                % E\bigg[
+                % \frac{\partial X_i}{\partial (1 - T_X'(X_i))}
+                % \frac{1 - T_Y'(X_i)}{X_i}
+                % \,\bigg|\,
+                % X_i = x
+                % \bigg]
+                % \\
+                % &=
+                % E\bigg[
+                % \frac{\partial \log X_i}{\partial \log (1 - T_X'(X_i))}
+                % \,\bigg|\,
+                % X_i = x
+                % \bigg].
+            % \end{align*}
+        \end{enumerate}
+        
+        Similarly, estimate $\rho_Y(y), \rho_Z(z)$ and $\tilde e_Y, \tilde e_Z$ required for capital gains and earnings.
+        
+    \end{frame}
+
+\section{Income Distribution}
+    
+    \begin{frame}{Data}
+    
+        \begin{itemize}
+            \item
+            \citetitle{cis} 2012 to 2019 from Statistics Canada.
+    
+            \item
+            Comprehensive taxable income $X_i = 0.5 Y_i + Z_i + \text{octinc}_i$, with 50\% inclusion rate for capital gains. Here, $\text{octinc}_i$ is \textit{other} comprehensive taxable income.
+        \end{itemize}
+        
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/hist_kde-ctinc}
+            \subtitle{comprehensive income distribution.}
+        \end{figure}
+        
+    \end{frame}
+    \begin{frame}{Local elasticity of income distribution}
+    
+        \begin{itemize}
+            \item
+            Regress log kernel density on fifth-degree log polynomial following \textcite{hendren2020measuring}.
+    
+            \item
+            Allows approximation of density derivative $h'(x)$ to calculate local elasticity of income distribution $\rho_X(x) = - \left(1 + \frac{x h'(x)}{h(x)}\right)$.
+    
+            % \item
+            % Estimated density function is then
+            % $\hat h(x) = \exp( \sum_{n=0}^5 \theta_n \log(X_i)^n)$, 
+            % and density derivative is
+            % $\hat h'(x) = (\sum_{n=1}^5 n \theta_n \log(X_i)^{n-1}/x) \hat h(x).$
+        \end{itemize}
+        
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/rho-order_5-ctinc.eps}
+        \end{figure}
+        
+    \end{frame}
+
+\section{Observed Marginal Tax Rates}
+    
+    \begin{frame}{Marginal Tax Rates}
+    
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.8\textwidth]{attachments/figures/can_tax_rates}
+        \end{figure}
+        \vspace{-0.2cm}
+        
+        \begin{itemize}
+            \only<1>{
+                \item
+                Four federal tax brackets until 2015.
+        
+                \item
+                Fifth bracket added in 2016 tax reform with 33\% top marginal tax rate. Also lowered second tax bracket rate from 22\% to 20.5\%.
+            }
+            \only<2>{
+                \item 
+                Estimate ETI with 2016 tax reform.
+                \item
+                Two treatment groups based on income percentiles:
+                \begin{itemize}
+                    \item 
+                    Group 1: treated \textbf{\treati{}}, control \coni{}. 
+                    \item 
+                    Group 2: treated \textbf{\treatii{}}, control \conii{}.
+                \end{itemize}.
+            }
+        \end{itemize}
+        
+    \end{frame}
+    
+\section{Elasticity of Taxable income (ETI)}
+    
+    \begin{frame}{ETI estimates in Canada}
+        
+        Recent ETI estimates from academia range from \textbf{0.6-0.8} for top 1 percent (\cite{smart2019estimating}, \cite{milligan2015taxation}).
+    
+        Policy maker's estimates from \textcite{dof2010reponse}:
+        \begin{table}[h!]
+            \centering
+            % \caption{Panel ETI estimates from \textcite{dof2010reponse}}
+            \begin{tabular}{|c|c|}
+            \hline
+                Income Group & Elasticity of Taxable Income (ETI) \\
+            \hline
+                 Average population &  0.19 \\
+                 Top 5 \% &  0.32 \\
+                 Top 2 \% &  0.51 \\
+                 Top 1 \% & 0.72 \\
+            \hline
+            \end{tabular}
+            \label{tab:dof-elas}
+        \end{table}
+
+        I also attempt to estimate ETI with CIS dataset.
+        
+    \end{frame}
+    
+    \begin{frame}{Empirical Strategy}
+    
+        Estimate elasticity: \textbf{2SLS-DiD} approach following \textcite{saez2012elasticity} with first-stage and structural equations
+        \begin{align}
+            \begin{split}
+            \log(1-\tau_{it})
+            &=
+            \alpha D_{it}
+            + \eta D_i
+            + \rho T_t
+            + \phi M_{it}
+            + u_{it},
+            \\
+            \log X_{it}
+            &=
+            e_X \log(1-\hat\tau_{it})
+            + \mu D_i
+            + \delta T_t
+            + \theta M_{it}
+            + \epsilon_{it},
+            \label{eqn:DiD}
+            \end{split}
+        \end{align}
+        for $t = 2015, 2016$ before and after reform\alt<1>{, where}{.}
+        \only<1>{
+        \begin{itemize}
+            \item 
+            $\tau_{it} = T_{X, t}'(X_{it})$ is marginal tax rate of individual $i$ in year $t$,
+            
+            \item
+            $D_i$ is a indicator for if individual $i$ is in income percentile group affected by tax reform,
+    
+            \item
+            $T_t = \mathbf{1}(t \ge 2016)$ is the post-reform indicator,
+    
+            \item
+            $D_{it}= D_i \times T_t$ is treatment indicator,
+    
+            \item
+            $M_{it}$ is a vector of covariates.
+        \end{itemize}
+        }
+        \only<2>{
+        
+            Use similar structural equations to estimate \textbf{capital gains} and \textbf{earnings} elasticities
+            \begin{align}
+            \begin{split}
+                \log (\gamma Y_{it})
+                &=
+                \tilde e_Y \log(1-\hat\tau_{it})
+                + \mu_Y D_i
+                + \delta_Y T_t
+                + \theta_Y M_{it}
+                + \epsilon_{Y, it},
+                \\
+                \log Z_{it}
+                &=
+                \tilde e_Z \log(1-\hat\tau_{it})
+                + \mu_Z D_i
+                + \delta_Z T_t
+                + \theta_Z M_{it}
+                + \epsilon_{Z, it},        
+            \end{split}
+            \end{align}
+        }
+        \only<3>{
+        
+            \textbf{Identifying assumptions:}
+            \begin{itemize}
+                \item
+                Parallel trends: treated and control groups trends would be the same absent tax-reform.
+                
+                \item
+                Constant group composition: reform does not cause non-random compositional changes in the treatment and control groups.
+            \end{itemize}
+        }
+    \end{frame}
+    
+    \begin{frame}{Comparing Pre-trends}
+    
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.9\textwidth]{attachments/figures/trends-ctinc-norm_True.eps}
+            \includegraphics[width=0.9\textwidth]{attachments/figures/trends-capgn-norm_True.eps}
+            \includegraphics[width=0.9\textwidth]{attachments/figures/trends-earng-norm_True}
+        \end{figure}
+        
+    \end{frame}
+    
+    \begin{frame}{Comparing Group Compositions}
+    
+        \begin{figure}
+            \centering
+            \includegraphics[height=0.9\textheight]{attachments/figures/group-composition}
+        \end{figure}
+        
+    \end{frame}
+    
+    \begin{frame}{2SLS-DiD Results}
+        \begin{table}[h!]
+            \centering
+            \caption{2SLS-DiD ETI Estimates}
+            
+            \vspace{-0.5cm}
+            
+            \resizebox{0.8\textwidth}{!}{\input{attachments/tables/reg-DiD-ETI}}
+            \begin{itemize}
+                \item 
+                Group 1 estimates not significant.
+                
+                \item 
+                Group 2 ETI estimates 1.55 to 1.32 much higher than previous literature.
+    
+                \item
+                Capital gains ETI too noisy due to small sample size.
+    
+                \item
+                Puzzling large negative earnings response.
+            \end{itemize}
+            
+            \label{tab:reg-DiD-ETI}
+        \end{table}
+    \end{frame}
+    
+    \begin{frame}{Pooled DiD Specification}
+        If parallel trends fails, \textcite{saez2012elasticity} suggests \textbf{``pooled''} DiD regression with reduced form
+        \begin{align*}
+            \log X_{it}
+            =
+            e_X \log(1-\hat \tau_{it})
+            &+ \delta T_t
+            + \mu D_i
+            \\
+            &
+            + \kappa_C \cdot t
+            + \kappa_T \cdot t \cdot D_i
+            + \sigma M_{it}
+            + \epsilon_{it},
+        \end{align*}
+        for $t = 2012$ to $2019$ adding separate time trends for control and treated groups $\kappa_C$ and $\kappa_T$.
+        
+    \end{frame}
+    
+    \begin{frame}{Pooled DiD Results}
+        \begin{table}
+            \centering
+            \caption{Pooled DiD ETI Estimates}
+            \vspace{-0.5cm}
+            \resizebox{0.8\textwidth}{!}{\input{attachments/tables/reg-pooled-ETI}}
+        \end{table}
+        \begin{itemize}
+                \item
+                Large ETI estimates for Group 1.
+                
+                \item 
+                Group 2 ETI estimates of 1.03 and 0.87 closer to previous literature.
+    
+                \item 
+                Capital gains and earnings ETI estimates still noisy.
+            \end{itemize}
+    \end{frame}
+    
+    \newcommand{\elas}[2]{\frac{\partial #1}{ \partial #2}\frac{#2}{#1}}
+
+    \begin{frame}{Staggered DiD specification}
+    
+        Additional robustness check using \textbf{``staggered''} DiD following \textcite{miao2022earnings} with reduced form
+        \begin{align*}
+            \log X_{it}
+            =
+            \sum_{s=2012}^{2014}
+            \beta_s^\text{pre} D_{ist}
+            +
+            \sum_{s=2016}^{2019}
+            \beta_s^\text{post} D_{ist}
+            + \mu D_{i}
+            + \delta_t
+            + \theta M_{it}
+            + \epsilon_{it},
+        \end{align*}
+        where the indicator $D_{ist}= D_{it} \times \mathbf{1}(s=t)$ and $\delta_t$ is time fixed effect.
+        
+        Check that $\beta_s^\text{pre} = 0$ for all pre-reform estimators $s = 2012, ..., 2014$.
+    
+    \end{frame}
+    
+    \begin{frame}{Staggered DiD Results: Group 1}
+    
+        \begin{figure}
+            \centering
+            \caption*{Group 1 (Treated \treati{}, Control \coni{})}
+            \vspace{-0.5cm}
+            \includegraphics[width=0.8\textwidth]{attachments/figures/stag-plot-gp1.eps}
+        \end{figure}
+        \begin{itemize}
+            \item
+            Group 1 pre-reform estimators are non-zero except for earnings.
+        \end{itemize}
+        
+    \end{frame}
+        
+    \begin{frame}{Staggered DiD Results: Group 2}
+    
+        \begin{figure}
+            \centering
+            \caption*{Group 2 (Treated \treatii{}, Control \conii{})}
+            \vspace{-0.5cm}
+            \includegraphics[width=0.8\textwidth]{attachments/figures/stag-plot-gp2.eps}
+        \end{figure}
+        \begin{itemize}
+            \item
+            Group 2 pre-reform estimators are non-zero.
+    
+            \item 
+            Parallel pre-trends likely do not hold.
+        \end{itemize}
+        
+    \end{frame}
+    
+
+
+\section{Welfare Weights Results}
+    
+    \begin{frame}{Comprehensive Welfare Weights}
+
+        \begin{itemize}
+            \item
+            Utilitarian features: relatively flat across middle incomes.
+            \item 
+            Rawlsian concentration at the bottom incomes.
+            \item 
+            Negative weights at the top incomes.
+            \item
+            Features exaggerated with higher calibrated elasticities
+        \end{itemize}
+
+        \vspace{0.2cm}
+    
+        \begin{figure}
+            \centering
+            % \caption{Comprehensive Income Inverted Welfare Weights $g_X(x)$}
+            \vspace{-0.5cm}
+            \includegraphics[width=\textwidth]{attachments/figures/gmsww-order_5-ctinc}
+        \end{figure}
+    \end{frame}
+    
+    \begin{frame}{Time Trends of Welfare Weights}
+    
+        \begin{figure}
+            \centering
+            \caption{Time Trends of $g_X(x)$}
+            \vspace{-0.5cm}
+            \includegraphics[width=0.75\textwidth]{attachments/figures/gmsww-order_5-trend-ctinc}
+        \end{figure}
+        \begin{itemize}
+            \item
+            Sharp drop in top income weights post-reform 2016.
+            
+            \item 
+            Overall decline in weights across percentiles.
+
+            \item 
+            Possible return to pre-reform weights towards 2019.
+            
+        \end{itemize}
+    \end{frame}
+    
+    \begin{frame}{Capital gains modified weights}
+    
+        \begin{figure}
+            \centering
+            \caption{Capital Gains Modified Inverted Weights $\tilde g_Y(y)$}
+            \vspace{-0.5cm}
+            \includegraphics[width=\textwidth]{attachments/figures/gmsww-order_5-capgn}
+        \end{figure}
+        \begin{itemize}
+            \item
+            Qualitatively different from comprehensive welfare weights
+        \end{itemize}
+    \end{frame}
+    
+    \begin{frame}{Earnings modified weights}
+    
+        \begin{figure}
+            \centering
+            \caption{Earnings Modified Inverted Weights $\tilde g_Z(z)$}
+            \vspace{-0.5cm}
+            \includegraphics[width=\textwidth]{attachments/figures/gmsww-order_5-earng}
+        \end{figure}
+        \begin{itemize}
+            \item
+            Similar to comprehensive welfare weights
+        \end{itemize}
+    \end{frame}
+    
+\section{Summary}
+    
+    \begin{frame}{Summary}
+        \textbf{Thesis plan:}
+        \begin{itemize}
+            \item 
+            Inverse optimal tax exercise for Canadian federal comprehensive tax system from 2012 to 2019.
+    
+            \item
+            Estimate elasticities of taxable income for calibration.
+    
+            \item 
+            Analyze differences in capital and labor income redistributive preferences.
+    
+        \end{itemize}
+    
+        \pause
+        \textbf{Results:}
+        \begin{itemize}
+    
+            \item 
+            Welfare weights are relatively utilitarian across middle of income distribution, but exhibit Rawlsianity for lowest income percentiles and negative non-Pareto efficient weights at top of distribution.
+            
+            \item 
+            ETI at higher end of previous estimates, but identifying assumptions likely fail.
+    
+            \item
+            Distinctive qualitative differences in capital redistributive preferences.
+            
+        \end{itemize}
+    \end{frame}
+    
+    \begin{frame}[plain, noframenumbering]
+        
+        \Large{Thank you.}
+        
+    \end{frame}
+    
+    
+    \begin{frame}[plain, noframenumbering, allowframebreaks]{References}
+    
+        \printbibliography
+        
+    \end{frame}
+
+\appendix
+\section{Appendix Slides}
+
+    \begin{frame}{Capital Gains Distribution}
+
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/hist_kde-capgn}
+        \end{figure}
+        
+    \end{frame}
+
+    \begin{frame}{Earnings Distribution}
+
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/hist_kde-earng}
+        \end{figure}
+        
+    \end{frame}
+
+    \begin{frame}{Polynomial Density Estimation}
+
+        Following \textcite{hendren2020measuring}, regress KDE on 5-th degree log polynomial
+        \begin{align*}
+            \log k_X(X_i)
+            = 
+            \theta_0
+            +
+            \sum_{n=1}^N \theta_n \log(X_i)^n
+            +
+            \zeta_{i}
+        \end{align*}
+        where $N = 5$ and $k_X(x) \simeq h_X(x)$ is the KDE of $h_X(x)$. Then estimate density and derivative
+        \begin{align*}
+            \hat h_X(x)
+            &=
+            \exp
+            \left(
+            \sum_{n=0}^N 
+            \theta_n
+            \log(x)^n
+            \right),
+            \;
+            \hat h_X'(x)
+            =
+            \left(
+            \sum_{n=1}^N
+            n \theta_n
+            \frac{\log(x)^{n-1}}{x}
+            \right)
+            \hat h_X(x).
+        \end{align*}
+        Normalize the estimated density $\hat h_X(x)$ to integrate to 1 over the income range. Estimate local elasticity of the distribution with
+        \begin{align*}
+            \rho_X(x)
+            =
+            - \left(
+            1 + \frac{x \hat h_X'(x)}{\hat h_X(x)}
+            \right).
+        \end{align*}
+        
+    \end{frame}
+
+    \begin{frame}{Local Elasticity of Capital Gains Distribution}
+
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/rho-order_5-capgn}
+        \end{figure}
+        
+    \end{frame}
+
+    \begin{frame}{Local Elasticity of Earnings Distribution}
+
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/rho-order_5-earng}
+        \end{figure}
+        
+    \end{frame}
+
+    \begin{frame}{2SLS-DiD First Stage and Reduced for Estimates}
+        
+        \begin{table}
+            \centering
+    
+            \subcaption{Group 1 (Treated \treati{}, Control \coni{})}
+            \vspace{-0.4cm}
+            \resizebox{0.9\textwidth}{!}{
+                \input{attachments/tables/reg-DiD-reduced-gp1}
+            }
+            
+            \subcaption{Group 2 (Treated \treatii{}, Control \conii{})}
+            \vspace{-0.4cm}
+            \resizebox{0.9\textwidth}{!}{
+                \input{attachments/tables/reg-DiD-reduced-gp2}
+            }
+        \end{table}
+    \end{frame}
+
+    \begin{frame}{Pooled First Stage and Reduced for Estimates}
+        
+        \begin{table}
+            \centering
+    
+            \subcaption{Group 1 (Treated \treati{}, Control \coni{})}
+            \vspace{-0.4cm}
+            \resizebox{0.8\textwidth}{!}{
+                \input{attachments/tables/reg-pooled-reduced-gp1}
+            }
+            
+            \subcaption{Group 2 (Treated \treatii{}, Control \conii{})}
+            \vspace{-0.4cm}
+            \resizebox{0.8\textwidth}{!}{
+                \input{attachments/tables/reg-pooled-reduced-gp2}
+            }
+        \end{table}
+    \end{frame}
+
+    \begin{frame}{Staggered First Stage and Reduced for Estimates: Group 1}
+        
+        \begin{table}
+            \centering
+    
+            \caption{Group 1 (Treated \treati{}, Control \coni{})}
+            \vspace{-0.4cm}
+            \resizebox{\textwidth}{!}{
+                \input{attachments/tables/reg-stag-reduced-gp1}
+            }
+        \end{table}
+    \end{frame}
+
+    \begin{frame}{Staggered First Stage and Reduced for Estimates: Group 2}
+        
+        \begin{table}
+            \centering
+    
+            \caption{Group 2 (Treated \treatii{}, Control \conii{})}
+            \vspace{-0.4cm}
+            \resizebox{\textwidth}{!}{
+                \input{attachments/tables/reg-stag-reduced-gp2}
+            }
+        \end{table}
+    \end{frame}
+
+    \begin{frame}{Wald Estimator Formula}
+        Staggered DiD Wald estimator for short-run and long-run elasticities:
+        \begin{align*} 
+            e_{X_t}
+            =
+            \frac{
+                \Delta_t E\big[
+                    \log X_{it} | M_{it}, D_i=1
+                \big]
+                -
+                \Delta_t E\big[
+                    \log X_{it}
+                    | M_{it}, D_i=0
+                \big]
+            }{
+                \Delta_t E\big[
+                    \log(1-\tau_{it})
+                    | M_{it}, D_i=1
+                \big]
+                -
+                \Delta_t E\big[
+                    \log(1-\tau_{it})
+                    | M_{it}, D_i=0
+                \big]
+            },
+        \end{align*}
+        where $\Delta_t$ for $t \ge 2016$ is post-reform time difference operator
+        \[
+        \Delta_t E[x_{it} | M_{it}, D_i] = E[x_{it} | M_{it}, D_i, t] - E[x_{it} | M_{it}, D_i, t=2015].
+        \]
+    \end{frame}
+    \begin{frame}{Staggered DiD Wald Estimators}
+        
+        \begin{table}
+            \centering
+    
+            \subcaption{Group 1 (Treated \treati{}, Control \coni{})}
+            \vspace{-0.4cm}
+            \resizebox{0.8\textwidth}{!}{
+                \input{attachments/tables/reg-stag-wald-gp1}
+            }
+            
+            \subcaption{Group 2 (Treated \treatii{}, Control \conii{})}
+            \vspace{-0.4cm}
+            \resizebox{0.8\textwidth}{!}{
+                \input{attachments/tables/reg-stag-wald-gp2}
+            }
+        \end{table}
+    \end{frame}
+
+    \begin{frame}{Time Trend of Modified Welfare weights for Capital Gains}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/gmsww-order_5-trend-capgn.eps}
+        \end{figure}
+    \end{frame}
+    \begin{frame}{Time Trend of Modified Welfare weights for Capital Gains}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{attachments/figures/gmsww-order_5-trend-earng.eps}
+        \end{figure}
+    \end{frame}
+    
+\end{document}

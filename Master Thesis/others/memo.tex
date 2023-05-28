@@ -1,0 +1,61 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage{bbm} % bbm font
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+    ]{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage[style=authoryear]{biblatex}
+% \usepackage[longnamesfirst, authoryear]{natbib}
+% \bibliographystyle{plainnat}
+
+\addbibresource{sources.bib}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\oldL}{\L}
+\renewcommand{\L}{\mathcal{L}}
+
+\newcommand{\oldepsilon}{\epsilon}
+\renewcommand{\epsilon}{\varepsilon}
+
+\newcommand{\?}{{\color{red}(?)}}
+\newcommand{\red}[1]{{\color{red}#1}}
+
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\newcommand{\elas}[2]{\frac{\partial #1}{ \partial #2}\frac{#2}{#1}}
+
+\title{Thesis Memo: Implied Redistributive Preferences in Canada}
+\author{
+    Jack (Quan Cheng) Xie
+}
+\date{14 March 2023}
+
+
+\begin{document}
+
+\maketitle
+
+    \input{memosections/0-intro}
+    
+    \input{memosections/1-theory}
+
+    \input{memosections/2-method}
+
+    \newpage
+    \printbibliography
+
+\end{document}
