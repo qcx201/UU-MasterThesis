@@ -1,8 +1,8 @@
 # Implied Redistributive Preferences in Canada
 
-This repository contains the data analysis and LaTeX source for a master's
-thesis on the redistributive preferences implied by the Canadian federal tax
-system. The work uses an inverse optimal-tax framework to recover marginal
+This repository contains the data analysis and LaTeX source for my master's
+thesis, "Implied Redistributive Preferences in Canada," supervised by Spencer Bastani at Uppsala University.
+I use an inverse optimal-tax framework to recover marginal
 social welfare weights from observed tax policy, income distributions, and
 elasticity estimates.
 
